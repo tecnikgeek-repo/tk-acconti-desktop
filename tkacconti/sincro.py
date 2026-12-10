@@ -5,7 +5,7 @@ Ogni dispositivo scrive il SUO file («acconti-dati-<dispositivo>.json») con tu
 così due dispositivi non si cancellano a vicenda. Di ogni cliente, progetto, acconto e segnalatore vale l'ultima
 modifica (updatedAt), cosa per cosa. Le cancellazioni restano fra gli «eliminati» per un anno, così un altro
 dispositivo non le fa ricomparire. Il formato è quello che usava il sito (clienti con dentro «siti» e «acconti»).
-Tutto nello spazio riservato alle app (appDataFolder) del progetto Google comune con tk-note e tk-acconti, o nella
+Tutto nello spazio riservato alle app (appDataFolder) del progetto Google tk-acconti (suo, separato da tk-note e tk-clienti), o nella
 cartella scelta: si leggono e si cancellano SOLO i file «acconti-dati-».
 
 Accesso: client OAuth «Applicazione desktop» con PKCE e indirizzo di ritorno su 127.0.0.1 (il browser dell'utente),
@@ -33,8 +33,8 @@ from tkacconti import VERSION
 from tkacconti.formati import adesso
 
 PERMESSO = "https://www.googleapis.com/auth/drive.appdata"
-# in più, per la cartella scelta nel Drive: il permesso leggero vede solo i file e le cartelle create da tk-note,
-# tk-clienti e tk-acconti (stesso progetto Google), mai gli altri file dell'utente
+# in più, per la cartella scelta nel Drive: il permesso leggero vede solo i file e le cartelle create da tk-acconti
+# (telefoni e computer, stesso progetto Google), mai gli altri file dell'utente
 PERMESSO_CARTELLA = "https://www.googleapis.com/auth/drive.file"
 TIPO_CARTELLA = "application/vnd.google-apps.folder"
 PREFISSO = "acconti-dati-"
@@ -256,7 +256,7 @@ class FileNuvola:
 
 
 class Drive:
-    """Lo spazio di tk-acconti su Google Drive (appDataFolder, comune con tk-note e tk-clienti: si elencano solo i file «acconti-dati-»)."""
+    """Lo spazio di tk-acconti su Google Drive (appDataFolder del progetto tk-acconti: si elencano solo i file «acconti-dati-»)."""
 
     def __init__(self, accesso, cartella=None, per_cartelle=False):
         """cartella = id della cartella scelta per i dati (None = lo spazio nascosto delle app); per_cartelle =
@@ -376,7 +376,7 @@ class Drive:
 
     # ── la cartella dei dati nel Drive dell'utente (come drive.dart delle app) ──
     def cartelle(self):
-        """Le cartelle create dalle app TK (col permesso leggero si vedono solo quelle): [(id, nome)]."""
+        """Le cartelle create da tk-acconti (col permesso leggero si vedono solo quelle): [(id, nome)]."""
         out, pagina = [], None
         while True:
             q = {"spaces": "drive", "pageSize": "1000", "orderBy": "name",
@@ -677,7 +677,7 @@ class SincroAcconti:
         return ancora
 
     def svuota(self):
-        """Elimina quello che tk-acconti tiene online (solo i suoi file: lo spazio è comune con le altre app TK)."""
+        """Elimina quello che tk-acconti tiene online (solo i suoi file: lo spazio è quello di tk-acconti su telefoni e computer)."""
         for f in self.nuvola.elenco():
             if f.nome.startswith(PREFISSO):
                 self.nuvola.elimina(f)

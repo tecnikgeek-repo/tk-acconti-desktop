@@ -1,5 +1,5 @@
 """«Dove salvare i dati»: la cartella del Google Drive dove il programma sincronizza, da creare o da scegliere fra quelle
-create dalle app TK. FILE IDENTICO in tknote/, tkclienti/ e tkacconti/ (come cartella_drive.dart delle app): la scelta
+create da tk-acconti (progetto Google suo, separato da tk-note e tk-clienti). La scelta
 sta nello spazio Google (coppia-cartella-<app>.json), così la seguono da soli telefoni e computer.
 
 La finestra principale offre: accesso, impostazioni (value/setValue), regista, _lavoro_sync() e svuota_drive(drive)."""
@@ -155,7 +155,7 @@ def scegli_cartella(win):
     if not ha:
         if not conferma(win, "Serve un permesso in più",
                         f"Per usare una cartella del tuo Google Drive serve un permesso in più: {APP_NAME} vede solo "
-                        "le cartelle create dalle app TK, mai gli altri tuoi file.\n\nSi apre il browser: "
+                        "le cartelle create da tk-acconti, mai gli altri tuoi file.\n\nSi apre il browser: "
                         "scegli lo stesso account e lascia spuntati i permessi su Google Drive.", si="Continua"):
             return
         stop = {"v": False}
