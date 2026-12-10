@@ -1,0 +1,1477 @@
+{
+ "nota": "Generato dal codice Dart dell'app tk-acconti 2.3.0 (unisciDocumenti, Archivio.applica/documento/esportaBackup) in una copia temporanea: non modificare a mano.",
+ "ora": 1781000000000,
+ "documenti": [
+  {
+   "clienti": [
+    {
+     "id": "a1a1a1a1a1a1a1a1",
+     "nome": "Mario Rossi",
+     "nomeWA": "Mario",
+     "telefono": "333 1234567",
+     "email": "",
+     "note": "",
+     "daSaldare": false,
+     "updatedAt": 1000,
+     "siti": [
+      {
+       "id": "5a5a5a5a5a5a5a5a",
+       "nome": "Sito vetrina",
+       "url": "rossi.it",
+       "totale": 1500.0,
+       "dataInizio": "2026-01-10",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "9a9a9a9a9a9a9a9a",
+       "presentatore": "Luca Bianchi",
+       "presentatoreTel": "340 1112223",
+       "provvigione": 150.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 1100,
+       "acconti": [
+        {
+         "id": "ac01ac01ac01ac01",
+         "importo": 500.0,
+         "data": "2026-01-10",
+         "note": "primo",
+         "updatedAt": 1200
+        },
+        {
+         "id": "ac02ac02ac02ac02",
+         "importo": 300.5,
+         "data": "2026-02-01",
+         "note": "",
+         "updatedAt": 1300
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2a2a2a2a2a2a2a2",
+     "nome": "Anna Verdi",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "anna@example.com",
+     "note": "nota A",
+     "daSaldare": true,
+     "updatedAt": 2000,
+     "siti": []
+    }
+   ],
+   "segnalatori": [
+    {
+     "id": "9a9a9a9a9a9a9a9a",
+     "nome": "Luca Bianchi",
+     "telefono": "340 1112223",
+     "note": "",
+     "updatedAt": 900
+    }
+   ],
+   "eliminati": [
+    {
+     "tipo": "cliente",
+     "id": "vecchio0vecchio0",
+     "at": 1746440000000
+    }
+   ]
+  },
+  {
+   "clienti": [
+    {
+     "id": "b1b1b1b1b1b1b1b1",
+     "nome": "  mario   ROSSI ",
+     "nomeWA": "Mariolino",
+     "telefono": "333 1234567",
+     "email": "",
+     "note": "dal telefono",
+     "daSaldare": false,
+     "updatedAt": 5000,
+     "siti": [
+      {
+       "id": "5b5b5b5b5b5b5b5b",
+       "nome": "sito Vetrina",
+       "url": "ROSSI.it",
+       "totale": 1600,
+       "dataInizio": "2026-01-10",
+       "dataFine": "2026-06-30",
+       "note": "",
+       "segnalatoreId": "1b1b1b1b1b1b1b1b",
+       "presentatore": "luca bianchi",
+       "presentatoreTel": "",
+       "provvigione": 160,
+       "provvigionePagata": false,
+       "lavoroFinito": true,
+       "provvigionePagataIl": "",
+       "updatedAt": 900,
+       "acconti": [
+        {
+         "id": "ab01ab01ab01ab01",
+         "importo": 500,
+         "data": "2026-01-10",
+         "note": "dal telefono",
+         "updatedAt": 1150
+        },
+        {
+         "id": "ab09ab09ab09ab09",
+         "importo": 200,
+         "data": "2026-03-03",
+         "note": "",
+         "updatedAt": 1400
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b2b2b2b2b2b2b2b2",
+     "nome": "Zeta Srl",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "",
+     "note": "",
+     "daSaldare": false,
+     "updatedAt": 3000,
+     "siti": []
+    },
+    {
+     "id": "b3b3b3b3b3b3b3b3",
+     "nome": "Niccolò Ünal 😀",
+     "nomeWA": "Niccolò",
+     "telefono": "+39 347 0000000",
+     "email": "",
+     "note": "àèìòù \"virgolette\" \\ / \n riga",
+     "daSaldare": false,
+     "updatedAt": 4000,
+     "siti": [
+      {
+       "id": "5c5c5c5c5c5c5c5c",
+       "nome": "E-commerce",
+       "url": "",
+       "totale": 3200.75,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "PAGATO",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 4100,
+       "acconti": []
+      }
+     ]
+    }
+   ],
+   "segnalatori": [
+    {
+     "id": "1b1b1b1b1b1b1b1b",
+     "nome": "luca  bianchi",
+     "telefono": "",
+     "note": "dal telefono",
+     "updatedAt": 800
+    },
+    {
+     "id": "7b7b7b7b7b7b7b7b",
+     "nome": "Sara Neri",
+     "telefono": "320 9998887",
+     "note": "",
+     "updatedAt": 700
+    }
+   ],
+   "eliminati": [
+    {
+     "tipo": "cliente",
+     "id": "b2b2b2b2b2b2b2b2",
+     "at": 3500
+    },
+    {
+     "tipo": "acconto",
+     "id": "ac02ac02ac02ac02",
+     "at": 1250
+    }
+   ]
+  },
+  {
+   "clienti": [
+    {
+     "id": "a2a2a2a2a2a2a2a2",
+     "nome": "Anna Verdi",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "anna@example.com",
+     "note": "nota C",
+     "daSaldare": true,
+     "updatedAt": 2000,
+     "siti": [
+      {
+       "id": "5d5d5d5d5d5d5d5d",
+       "nome": "Logo",
+       "url": "",
+       "totale": 400.0,
+       "dataInizio": "2026-05-05",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "7b7b7b7b7b7b7b7b",
+       "presentatore": "Sara Neri",
+       "presentatoreTel": "320 9998887",
+       "provvigione": 40.0,
+       "provvigionePagata": true,
+       "lavoroFinito": true,
+       "provvigionePagataIl": "2026-05-20",
+       "updatedAt": 2100,
+       "acconti": [
+        {
+         "id": "ad01ad01ad01ad01",
+         "importo": 400.0,
+         "data": "2026-05-06",
+         "note": "",
+         "updatedAt": 2200
+        }
+       ]
+      },
+      {
+       "id": "5e5e5e5e5e5e5e5e",
+       "nome": "Biglietti",
+       "url": "",
+       "totale": 90.0,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 2150,
+       "acconti": []
+      }
+     ]
+    }
+   ],
+   "segnalatori": [
+    {
+     "id": "7b7b7b7b7b7b7b7b",
+     "nome": "Sara Neri",
+     "telefono": "320 9998887",
+     "note": "aggiornata",
+     "updatedAt": 700
+    }
+   ],
+   "eliminati": [
+    {
+     "tipo": "sito",
+     "id": "5e5e5e5e5e5e5e5e",
+     "at": 2500
+    },
+    {
+     "tipo": "segnalatore",
+     "id": "3c3c3c3c3c3c3c3c",
+     "at": 100
+    }
+   ]
+  }
+ ],
+ "ordini": {
+  "012": {
+   "clienti": [
+    {
+     "id": "a1a1a1a1a1a1a1a1",
+     "nome": "  mario   ROSSI ",
+     "nomeWA": "Mariolino",
+     "telefono": "333 1234567",
+     "email": "",
+     "note": "dal telefono",
+     "daSaldare": false,
+     "updatedAt": 5000,
+     "siti": [
+      {
+       "id": "5a5a5a5a5a5a5a5a",
+       "nome": "Sito vetrina",
+       "url": "rossi.it",
+       "totale": 1500.0,
+       "dataInizio": "2026-01-10",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "1b1b1b1b1b1b1b1b",
+       "presentatore": "Luca Bianchi",
+       "presentatoreTel": "340 1112223",
+       "provvigione": 150.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 1100,
+       "acconti": [
+        {
+         "id": "ab01ab01ab01ab01",
+         "importo": 500.0,
+         "data": "2026-01-10",
+         "note": "primo",
+         "updatedAt": 1200
+        },
+        {
+         "id": "ac02ac02ac02ac02",
+         "importo": 300.5,
+         "data": "2026-02-01",
+         "note": "",
+         "updatedAt": 1300
+        },
+        {
+         "id": "ab09ab09ab09ab09",
+         "importo": 200,
+         "data": "2026-03-03",
+         "note": "",
+         "updatedAt": 1400
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2a2a2a2a2a2a2a2",
+     "nome": "Anna Verdi",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "anna@example.com",
+     "note": "nota C",
+     "daSaldare": true,
+     "updatedAt": 2000,
+     "siti": [
+      {
+       "id": "5d5d5d5d5d5d5d5d",
+       "nome": "Logo",
+       "url": "",
+       "totale": 400.0,
+       "dataInizio": "2026-05-05",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "7b7b7b7b7b7b7b7b",
+       "presentatore": "Sara Neri",
+       "presentatoreTel": "320 9998887",
+       "provvigione": 40.0,
+       "provvigionePagata": true,
+       "lavoroFinito": true,
+       "provvigionePagataIl": "2026-05-20",
+       "updatedAt": 2100,
+       "acconti": [
+        {
+         "id": "ad01ad01ad01ad01",
+         "importo": 400.0,
+         "data": "2026-05-06",
+         "note": "",
+         "updatedAt": 2200
+        }
+       ]
+      },
+      {
+       "id": "5e5e5e5e5e5e5e5e",
+       "nome": "Biglietti",
+       "url": "",
+       "totale": 90.0,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 2150,
+       "acconti": []
+      }
+     ]
+    },
+    {
+     "id": "b2b2b2b2b2b2b2b2",
+     "nome": "Zeta Srl",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "",
+     "note": "",
+     "daSaldare": false,
+     "updatedAt": 3000,
+     "siti": []
+    },
+    {
+     "id": "b3b3b3b3b3b3b3b3",
+     "nome": "Niccolò Ünal 😀",
+     "nomeWA": "Niccolò",
+     "telefono": "+39 347 0000000",
+     "email": "",
+     "note": "àèìòù \"virgolette\" \\ / \n riga",
+     "daSaldare": false,
+     "updatedAt": 4000,
+     "siti": [
+      {
+       "id": "5c5c5c5c5c5c5c5c",
+       "nome": "E-commerce",
+       "url": "",
+       "totale": 3200.75,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "PAGATO",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 4100,
+       "acconti": []
+      }
+     ]
+    }
+   ],
+   "segnalatori": [
+    {
+     "id": "1b1b1b1b1b1b1b1b",
+     "nome": "Luca Bianchi",
+     "telefono": "340 1112223",
+     "note": "",
+     "updatedAt": 900
+    },
+    {
+     "id": "7b7b7b7b7b7b7b7b",
+     "nome": "Sara Neri",
+     "telefono": "320 9998887",
+     "note": "aggiornata",
+     "updatedAt": 700
+    }
+   ],
+   "eliminati": []
+  },
+  "021": {
+   "clienti": [
+    {
+     "id": "a1a1a1a1a1a1a1a1",
+     "nome": "  mario   ROSSI ",
+     "nomeWA": "Mariolino",
+     "telefono": "333 1234567",
+     "email": "",
+     "note": "dal telefono",
+     "daSaldare": false,
+     "updatedAt": 5000,
+     "siti": [
+      {
+       "id": "5a5a5a5a5a5a5a5a",
+       "nome": "Sito vetrina",
+       "url": "rossi.it",
+       "totale": 1500.0,
+       "dataInizio": "2026-01-10",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "1b1b1b1b1b1b1b1b",
+       "presentatore": "Luca Bianchi",
+       "presentatoreTel": "340 1112223",
+       "provvigione": 150.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 1100,
+       "acconti": [
+        {
+         "id": "ab01ab01ab01ab01",
+         "importo": 500.0,
+         "data": "2026-01-10",
+         "note": "primo",
+         "updatedAt": 1200
+        },
+        {
+         "id": "ac02ac02ac02ac02",
+         "importo": 300.5,
+         "data": "2026-02-01",
+         "note": "",
+         "updatedAt": 1300
+        },
+        {
+         "id": "ab09ab09ab09ab09",
+         "importo": 200,
+         "data": "2026-03-03",
+         "note": "",
+         "updatedAt": 1400
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2a2a2a2a2a2a2a2",
+     "nome": "Anna Verdi",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "anna@example.com",
+     "note": "nota C",
+     "daSaldare": true,
+     "updatedAt": 2000,
+     "siti": [
+      {
+       "id": "5d5d5d5d5d5d5d5d",
+       "nome": "Logo",
+       "url": "",
+       "totale": 400.0,
+       "dataInizio": "2026-05-05",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "7b7b7b7b7b7b7b7b",
+       "presentatore": "Sara Neri",
+       "presentatoreTel": "320 9998887",
+       "provvigione": 40.0,
+       "provvigionePagata": true,
+       "lavoroFinito": true,
+       "provvigionePagataIl": "2026-05-20",
+       "updatedAt": 2100,
+       "acconti": [
+        {
+         "id": "ad01ad01ad01ad01",
+         "importo": 400.0,
+         "data": "2026-05-06",
+         "note": "",
+         "updatedAt": 2200
+        }
+       ]
+      },
+      {
+       "id": "5e5e5e5e5e5e5e5e",
+       "nome": "Biglietti",
+       "url": "",
+       "totale": 90.0,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 2150,
+       "acconti": []
+      }
+     ]
+    },
+    {
+     "id": "b2b2b2b2b2b2b2b2",
+     "nome": "Zeta Srl",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "",
+     "note": "",
+     "daSaldare": false,
+     "updatedAt": 3000,
+     "siti": []
+    },
+    {
+     "id": "b3b3b3b3b3b3b3b3",
+     "nome": "Niccolò Ünal 😀",
+     "nomeWA": "Niccolò",
+     "telefono": "+39 347 0000000",
+     "email": "",
+     "note": "àèìòù \"virgolette\" \\ / \n riga",
+     "daSaldare": false,
+     "updatedAt": 4000,
+     "siti": [
+      {
+       "id": "5c5c5c5c5c5c5c5c",
+       "nome": "E-commerce",
+       "url": "",
+       "totale": 3200.75,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "PAGATO",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 4100,
+       "acconti": []
+      }
+     ]
+    }
+   ],
+   "segnalatori": [
+    {
+     "id": "1b1b1b1b1b1b1b1b",
+     "nome": "Luca Bianchi",
+     "telefono": "340 1112223",
+     "note": "",
+     "updatedAt": 900
+    },
+    {
+     "id": "7b7b7b7b7b7b7b7b",
+     "nome": "Sara Neri",
+     "telefono": "320 9998887",
+     "note": "aggiornata",
+     "updatedAt": 700
+    }
+   ],
+   "eliminati": []
+  },
+  "102": {
+   "clienti": [
+    {
+     "id": "a1a1a1a1a1a1a1a1",
+     "nome": "  mario   ROSSI ",
+     "nomeWA": "Mariolino",
+     "telefono": "333 1234567",
+     "email": "",
+     "note": "dal telefono",
+     "daSaldare": false,
+     "updatedAt": 5000,
+     "siti": [
+      {
+       "id": "5a5a5a5a5a5a5a5a",
+       "nome": "Sito vetrina",
+       "url": "rossi.it",
+       "totale": 1500.0,
+       "dataInizio": "2026-01-10",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "1b1b1b1b1b1b1b1b",
+       "presentatore": "Luca Bianchi",
+       "presentatoreTel": "340 1112223",
+       "provvigione": 150.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 1100,
+       "acconti": [
+        {
+         "id": "ab01ab01ab01ab01",
+         "importo": 500.0,
+         "data": "2026-01-10",
+         "note": "primo",
+         "updatedAt": 1200
+        },
+        {
+         "id": "ab09ab09ab09ab09",
+         "importo": 200,
+         "data": "2026-03-03",
+         "note": "",
+         "updatedAt": 1400
+        },
+        {
+         "id": "ac02ac02ac02ac02",
+         "importo": 300.5,
+         "data": "2026-02-01",
+         "note": "",
+         "updatedAt": 1300
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2a2a2a2a2a2a2a2",
+     "nome": "Anna Verdi",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "anna@example.com",
+     "note": "nota C",
+     "daSaldare": true,
+     "updatedAt": 2000,
+     "siti": [
+      {
+       "id": "5d5d5d5d5d5d5d5d",
+       "nome": "Logo",
+       "url": "",
+       "totale": 400.0,
+       "dataInizio": "2026-05-05",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "7b7b7b7b7b7b7b7b",
+       "presentatore": "Sara Neri",
+       "presentatoreTel": "320 9998887",
+       "provvigione": 40.0,
+       "provvigionePagata": true,
+       "lavoroFinito": true,
+       "provvigionePagataIl": "2026-05-20",
+       "updatedAt": 2100,
+       "acconti": [
+        {
+         "id": "ad01ad01ad01ad01",
+         "importo": 400.0,
+         "data": "2026-05-06",
+         "note": "",
+         "updatedAt": 2200
+        }
+       ]
+      },
+      {
+       "id": "5e5e5e5e5e5e5e5e",
+       "nome": "Biglietti",
+       "url": "",
+       "totale": 90.0,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 2150,
+       "acconti": []
+      }
+     ]
+    },
+    {
+     "id": "b2b2b2b2b2b2b2b2",
+     "nome": "Zeta Srl",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "",
+     "note": "",
+     "daSaldare": false,
+     "updatedAt": 3000,
+     "siti": []
+    },
+    {
+     "id": "b3b3b3b3b3b3b3b3",
+     "nome": "Niccolò Ünal 😀",
+     "nomeWA": "Niccolò",
+     "telefono": "+39 347 0000000",
+     "email": "",
+     "note": "àèìòù \"virgolette\" \\ / \n riga",
+     "daSaldare": false,
+     "updatedAt": 4000,
+     "siti": [
+      {
+       "id": "5c5c5c5c5c5c5c5c",
+       "nome": "E-commerce",
+       "url": "",
+       "totale": 3200.75,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "PAGATO",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 4100,
+       "acconti": []
+      }
+     ]
+    }
+   ],
+   "segnalatori": [
+    {
+     "id": "1b1b1b1b1b1b1b1b",
+     "nome": "Luca Bianchi",
+     "telefono": "340 1112223",
+     "note": "",
+     "updatedAt": 900
+    },
+    {
+     "id": "7b7b7b7b7b7b7b7b",
+     "nome": "Sara Neri",
+     "telefono": "320 9998887",
+     "note": "aggiornata",
+     "updatedAt": 700
+    }
+   ],
+   "eliminati": []
+  },
+  "120": {
+   "clienti": [
+    {
+     "id": "a1a1a1a1a1a1a1a1",
+     "nome": "  mario   ROSSI ",
+     "nomeWA": "Mariolino",
+     "telefono": "333 1234567",
+     "email": "",
+     "note": "dal telefono",
+     "daSaldare": false,
+     "updatedAt": 5000,
+     "siti": [
+      {
+       "id": "5a5a5a5a5a5a5a5a",
+       "nome": "Sito vetrina",
+       "url": "rossi.it",
+       "totale": 1500.0,
+       "dataInizio": "2026-01-10",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "1b1b1b1b1b1b1b1b",
+       "presentatore": "Luca Bianchi",
+       "presentatoreTel": "340 1112223",
+       "provvigione": 150.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 1100,
+       "acconti": [
+        {
+         "id": "ab01ab01ab01ab01",
+         "importo": 500.0,
+         "data": "2026-01-10",
+         "note": "primo",
+         "updatedAt": 1200
+        },
+        {
+         "id": "ab09ab09ab09ab09",
+         "importo": 200,
+         "data": "2026-03-03",
+         "note": "",
+         "updatedAt": 1400
+        },
+        {
+         "id": "ac02ac02ac02ac02",
+         "importo": 300.5,
+         "data": "2026-02-01",
+         "note": "",
+         "updatedAt": 1300
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2a2a2a2a2a2a2a2",
+     "nome": "Anna Verdi",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "anna@example.com",
+     "note": "nota C",
+     "daSaldare": true,
+     "updatedAt": 2000,
+     "siti": [
+      {
+       "id": "5d5d5d5d5d5d5d5d",
+       "nome": "Logo",
+       "url": "",
+       "totale": 400.0,
+       "dataInizio": "2026-05-05",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "7b7b7b7b7b7b7b7b",
+       "presentatore": "Sara Neri",
+       "presentatoreTel": "320 9998887",
+       "provvigione": 40.0,
+       "provvigionePagata": true,
+       "lavoroFinito": true,
+       "provvigionePagataIl": "2026-05-20",
+       "updatedAt": 2100,
+       "acconti": [
+        {
+         "id": "ad01ad01ad01ad01",
+         "importo": 400.0,
+         "data": "2026-05-06",
+         "note": "",
+         "updatedAt": 2200
+        }
+       ]
+      },
+      {
+       "id": "5e5e5e5e5e5e5e5e",
+       "nome": "Biglietti",
+       "url": "",
+       "totale": 90.0,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 2150,
+       "acconti": []
+      }
+     ]
+    },
+    {
+     "id": "b2b2b2b2b2b2b2b2",
+     "nome": "Zeta Srl",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "",
+     "note": "",
+     "daSaldare": false,
+     "updatedAt": 3000,
+     "siti": []
+    },
+    {
+     "id": "b3b3b3b3b3b3b3b3",
+     "nome": "Niccolò Ünal 😀",
+     "nomeWA": "Niccolò",
+     "telefono": "+39 347 0000000",
+     "email": "",
+     "note": "àèìòù \"virgolette\" \\ / \n riga",
+     "daSaldare": false,
+     "updatedAt": 4000,
+     "siti": [
+      {
+       "id": "5c5c5c5c5c5c5c5c",
+       "nome": "E-commerce",
+       "url": "",
+       "totale": 3200.75,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "PAGATO",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 4100,
+       "acconti": []
+      }
+     ]
+    }
+   ],
+   "segnalatori": [
+    {
+     "id": "1b1b1b1b1b1b1b1b",
+     "nome": "Luca Bianchi",
+     "telefono": "340 1112223",
+     "note": "",
+     "updatedAt": 900
+    },
+    {
+     "id": "7b7b7b7b7b7b7b7b",
+     "nome": "Sara Neri",
+     "telefono": "320 9998887",
+     "note": "aggiornata",
+     "updatedAt": 700
+    }
+   ],
+   "eliminati": []
+  },
+  "201": {
+   "clienti": [
+    {
+     "id": "a1a1a1a1a1a1a1a1",
+     "nome": "  mario   ROSSI ",
+     "nomeWA": "Mariolino",
+     "telefono": "333 1234567",
+     "email": "",
+     "note": "dal telefono",
+     "daSaldare": false,
+     "updatedAt": 5000,
+     "siti": [
+      {
+       "id": "5a5a5a5a5a5a5a5a",
+       "nome": "Sito vetrina",
+       "url": "rossi.it",
+       "totale": 1500.0,
+       "dataInizio": "2026-01-10",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "1b1b1b1b1b1b1b1b",
+       "presentatore": "Luca Bianchi",
+       "presentatoreTel": "340 1112223",
+       "provvigione": 150.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 1100,
+       "acconti": [
+        {
+         "id": "ab01ab01ab01ab01",
+         "importo": 500.0,
+         "data": "2026-01-10",
+         "note": "primo",
+         "updatedAt": 1200
+        },
+        {
+         "id": "ac02ac02ac02ac02",
+         "importo": 300.5,
+         "data": "2026-02-01",
+         "note": "",
+         "updatedAt": 1300
+        },
+        {
+         "id": "ab09ab09ab09ab09",
+         "importo": 200,
+         "data": "2026-03-03",
+         "note": "",
+         "updatedAt": 1400
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2a2a2a2a2a2a2a2",
+     "nome": "Anna Verdi",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "anna@example.com",
+     "note": "nota C",
+     "daSaldare": true,
+     "updatedAt": 2000,
+     "siti": [
+      {
+       "id": "5d5d5d5d5d5d5d5d",
+       "nome": "Logo",
+       "url": "",
+       "totale": 400.0,
+       "dataInizio": "2026-05-05",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "7b7b7b7b7b7b7b7b",
+       "presentatore": "Sara Neri",
+       "presentatoreTel": "320 9998887",
+       "provvigione": 40.0,
+       "provvigionePagata": true,
+       "lavoroFinito": true,
+       "provvigionePagataIl": "2026-05-20",
+       "updatedAt": 2100,
+       "acconti": [
+        {
+         "id": "ad01ad01ad01ad01",
+         "importo": 400.0,
+         "data": "2026-05-06",
+         "note": "",
+         "updatedAt": 2200
+        }
+       ]
+      },
+      {
+       "id": "5e5e5e5e5e5e5e5e",
+       "nome": "Biglietti",
+       "url": "",
+       "totale": 90.0,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 2150,
+       "acconti": []
+      }
+     ]
+    },
+    {
+     "id": "b2b2b2b2b2b2b2b2",
+     "nome": "Zeta Srl",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "",
+     "note": "",
+     "daSaldare": false,
+     "updatedAt": 3000,
+     "siti": []
+    },
+    {
+     "id": "b3b3b3b3b3b3b3b3",
+     "nome": "Niccolò Ünal 😀",
+     "nomeWA": "Niccolò",
+     "telefono": "+39 347 0000000",
+     "email": "",
+     "note": "àèìòù \"virgolette\" \\ / \n riga",
+     "daSaldare": false,
+     "updatedAt": 4000,
+     "siti": [
+      {
+       "id": "5c5c5c5c5c5c5c5c",
+       "nome": "E-commerce",
+       "url": "",
+       "totale": 3200.75,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "PAGATO",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 4100,
+       "acconti": []
+      }
+     ]
+    }
+   ],
+   "segnalatori": [
+    {
+     "id": "1b1b1b1b1b1b1b1b",
+     "nome": "Luca Bianchi",
+     "telefono": "340 1112223",
+     "note": "",
+     "updatedAt": 900
+    },
+    {
+     "id": "7b7b7b7b7b7b7b7b",
+     "nome": "Sara Neri",
+     "telefono": "320 9998887",
+     "note": "aggiornata",
+     "updatedAt": 700
+    }
+   ],
+   "eliminati": []
+  },
+  "210": {
+   "clienti": [
+    {
+     "id": "a1a1a1a1a1a1a1a1",
+     "nome": "  mario   ROSSI ",
+     "nomeWA": "Mariolino",
+     "telefono": "333 1234567",
+     "email": "",
+     "note": "dal telefono",
+     "daSaldare": false,
+     "updatedAt": 5000,
+     "siti": [
+      {
+       "id": "5a5a5a5a5a5a5a5a",
+       "nome": "Sito vetrina",
+       "url": "rossi.it",
+       "totale": 1500.0,
+       "dataInizio": "2026-01-10",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "1b1b1b1b1b1b1b1b",
+       "presentatore": "Luca Bianchi",
+       "presentatoreTel": "340 1112223",
+       "provvigione": 150.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 1100,
+       "acconti": [
+        {
+         "id": "ab01ab01ab01ab01",
+         "importo": 500.0,
+         "data": "2026-01-10",
+         "note": "primo",
+         "updatedAt": 1200
+        },
+        {
+         "id": "ab09ab09ab09ab09",
+         "importo": 200,
+         "data": "2026-03-03",
+         "note": "",
+         "updatedAt": 1400
+        },
+        {
+         "id": "ac02ac02ac02ac02",
+         "importo": 300.5,
+         "data": "2026-02-01",
+         "note": "",
+         "updatedAt": 1300
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a2a2a2a2a2a2a2a2",
+     "nome": "Anna Verdi",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "anna@example.com",
+     "note": "nota C",
+     "daSaldare": true,
+     "updatedAt": 2000,
+     "siti": [
+      {
+       "id": "5d5d5d5d5d5d5d5d",
+       "nome": "Logo",
+       "url": "",
+       "totale": 400.0,
+       "dataInizio": "2026-05-05",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "7b7b7b7b7b7b7b7b",
+       "presentatore": "Sara Neri",
+       "presentatoreTel": "320 9998887",
+       "provvigione": 40.0,
+       "provvigionePagata": true,
+       "lavoroFinito": true,
+       "provvigionePagataIl": "2026-05-20",
+       "updatedAt": 2100,
+       "acconti": [
+        {
+         "id": "ad01ad01ad01ad01",
+         "importo": 400.0,
+         "data": "2026-05-06",
+         "note": "",
+         "updatedAt": 2200
+        }
+       ]
+      },
+      {
+       "id": "5e5e5e5e5e5e5e5e",
+       "nome": "Biglietti",
+       "url": "",
+       "totale": 90.0,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0.0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 2150,
+       "acconti": []
+      }
+     ]
+    },
+    {
+     "id": "b2b2b2b2b2b2b2b2",
+     "nome": "Zeta Srl",
+     "nomeWA": "",
+     "telefono": "",
+     "email": "",
+     "note": "",
+     "daSaldare": false,
+     "updatedAt": 3000,
+     "siti": []
+    },
+    {
+     "id": "b3b3b3b3b3b3b3b3",
+     "nome": "Niccolò Ünal 😀",
+     "nomeWA": "Niccolò",
+     "telefono": "+39 347 0000000",
+     "email": "",
+     "note": "àèìòù \"virgolette\" \\ / \n riga",
+     "daSaldare": false,
+     "updatedAt": 4000,
+     "siti": [
+      {
+       "id": "5c5c5c5c5c5c5c5c",
+       "nome": "E-commerce",
+       "url": "",
+       "totale": 3200.75,
+       "dataInizio": "",
+       "dataFine": "",
+       "note": "PAGATO",
+       "segnalatoreId": "",
+       "presentatore": "",
+       "presentatoreTel": "",
+       "provvigione": 0,
+       "provvigionePagata": false,
+       "lavoroFinito": false,
+       "provvigionePagataIl": "",
+       "updatedAt": 4100,
+       "acconti": []
+      }
+     ]
+    }
+   ],
+   "segnalatori": [
+    {
+     "id": "1b1b1b1b1b1b1b1b",
+     "nome": "Luca Bianchi",
+     "telefono": "340 1112223",
+     "note": "",
+     "updatedAt": 900
+    },
+    {
+     "id": "7b7b7b7b7b7b7b7b",
+     "nome": "Sara Neri",
+     "telefono": "320 9998887",
+     "note": "aggiornata",
+     "updatedAt": 700
+    }
+   ],
+   "eliminati": []
+  }
+ },
+ "rimanda": false,
+ "documento_dopo_applica": {
+  "clienti": [
+   {
+    "id": "a1a1a1a1a1a1a1a1",
+    "nome": "  mario   ROSSI ",
+    "nomeWA": "Mariolino",
+    "telefono": "333 1234567",
+    "email": "",
+    "note": "dal telefono",
+    "daSaldare": false,
+    "updatedAt": 5000,
+    "siti": [
+     {
+      "id": "5a5a5a5a5a5a5a5a",
+      "nome": "Sito vetrina",
+      "url": "rossi.it",
+      "totale": 1500.0,
+      "dataInizio": "2026-01-10",
+      "dataFine": "",
+      "note": "",
+      "segnalatoreId": "1b1b1b1b1b1b1b1b",
+      "presentatore": "Luca Bianchi",
+      "presentatoreTel": "340 1112223",
+      "provvigione": 150.0,
+      "provvigionePagata": false,
+      "lavoroFinito": false,
+      "provvigionePagataIl": "",
+      "updatedAt": 1100,
+      "acconti": [
+       {
+        "id": "ab01ab01ab01ab01",
+        "importo": 500.0,
+        "data": "2026-01-10",
+        "note": "primo",
+        "updatedAt": 1200
+       },
+       {
+        "id": "ac02ac02ac02ac02",
+        "importo": 300.5,
+        "data": "2026-02-01",
+        "note": "",
+        "updatedAt": 1300
+       },
+       {
+        "id": "ab09ab09ab09ab09",
+        "importo": 200.0,
+        "data": "2026-03-03",
+        "note": "",
+        "updatedAt": 1400
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "a2a2a2a2a2a2a2a2",
+    "nome": "Anna Verdi",
+    "nomeWA": "",
+    "telefono": "",
+    "email": "anna@example.com",
+    "note": "nota C",
+    "daSaldare": true,
+    "updatedAt": 2000,
+    "siti": [
+     {
+      "id": "5d5d5d5d5d5d5d5d",
+      "nome": "Logo",
+      "url": "",
+      "totale": 400.0,
+      "dataInizio": "2026-05-05",
+      "dataFine": "",
+      "note": "",
+      "segnalatoreId": "7b7b7b7b7b7b7b7b",
+      "presentatore": "Sara Neri",
+      "presentatoreTel": "320 9998887",
+      "provvigione": 40.0,
+      "provvigionePagata": true,
+      "lavoroFinito": true,
+      "provvigionePagataIl": "2026-05-20",
+      "updatedAt": 2100,
+      "acconti": [
+       {
+        "id": "ad01ad01ad01ad01",
+        "importo": 400.0,
+        "data": "2026-05-06",
+        "note": "",
+        "updatedAt": 2200
+       }
+      ]
+     },
+     {
+      "id": "5e5e5e5e5e5e5e5e",
+      "nome": "Biglietti",
+      "url": "",
+      "totale": 90.0,
+      "dataInizio": "",
+      "dataFine": "",
+      "note": "",
+      "segnalatoreId": "",
+      "presentatore": "",
+      "presentatoreTel": "",
+      "provvigione": 0.0,
+      "provvigionePagata": false,
+      "lavoroFinito": false,
+      "provvigionePagataIl": "",
+      "updatedAt": 2150,
+      "acconti": []
+     }
+    ]
+   },
+   {
+    "id": "b2b2b2b2b2b2b2b2",
+    "nome": "Zeta Srl",
+    "nomeWA": "",
+    "telefono": "",
+    "email": "",
+    "note": "",
+    "daSaldare": false,
+    "updatedAt": 3000,
+    "siti": []
+   },
+   {
+    "id": "b3b3b3b3b3b3b3b3",
+    "nome": "Niccolò Ünal 😀",
+    "nomeWA": "Niccolò",
+    "telefono": "+39 347 0000000",
+    "email": "",
+    "note": "àèìòù \"virgolette\" \\ / \n riga",
+    "daSaldare": false,
+    "updatedAt": 4000,
+    "siti": [
+     {
+      "id": "5c5c5c5c5c5c5c5c",
+      "nome": "E-commerce",
+      "url": "",
+      "totale": 3200.75,
+      "dataInizio": "",
+      "dataFine": "",
+      "note": "PAGATO",
+      "segnalatoreId": "",
+      "presentatore": "",
+      "presentatoreTel": "",
+      "provvigione": 0.0,
+      "provvigionePagata": false,
+      "lavoroFinito": false,
+      "provvigionePagataIl": "",
+      "updatedAt": 4100,
+      "acconti": []
+     }
+    ]
+   }
+  ],
+  "segnalatori": [
+   {
+    "id": "1b1b1b1b1b1b1b1b",
+    "nome": "Luca Bianchi",
+    "telefono": "340 1112223",
+    "note": "",
+    "updatedAt": 900
+   },
+   {
+    "id": "7b7b7b7b7b7b7b7b",
+    "nome": "Sara Neri",
+    "telefono": "320 9998887",
+    "note": "aggiornata",
+    "updatedAt": 700
+   }
+  ],
+  "eliminati": []
+ },
+ "testo_file": "{\"app\":\"tk-acconti\",\"formato\":1,\"dati\":{\"clienti\":[{\"id\":\"a1a1a1a1a1a1a1a1\",\"nome\":\"  mario   ROSSI \",\"nomeWA\":\"Mariolino\",\"telefono\":\"333 1234567\",\"email\":\"\",\"note\":\"dal telefono\",\"daSaldare\":false,\"updatedAt\":5000,\"siti\":[{\"id\":\"5a5a5a5a5a5a5a5a\",\"nome\":\"Sito vetrina\",\"url\":\"rossi.it\",\"totale\":1500.0,\"dataInizio\":\"2026-01-10\",\"dataFine\":\"\",\"note\":\"\",\"segnalatoreId\":\"1b1b1b1b1b1b1b1b\",\"presentatore\":\"Luca Bianchi\",\"presentatoreTel\":\"340 1112223\",\"provvigione\":150.0,\"provvigionePagata\":false,\"lavoroFinito\":false,\"provvigionePagataIl\":\"\",\"updatedAt\":1100,\"acconti\":[{\"id\":\"ab01ab01ab01ab01\",\"importo\":500.0,\"data\":\"2026-01-10\",\"note\":\"primo\",\"updatedAt\":1200},{\"id\":\"ac02ac02ac02ac02\",\"importo\":300.5,\"data\":\"2026-02-01\",\"note\":\"\",\"updatedAt\":1300},{\"id\":\"ab09ab09ab09ab09\",\"importo\":200.0,\"data\":\"2026-03-03\",\"note\":\"\",\"updatedAt\":1400}]}]},{\"id\":\"a2a2a2a2a2a2a2a2\",\"nome\":\"Anna Verdi\",\"nomeWA\":\"\",\"telefono\":\"\",\"email\":\"anna@example.com\",\"note\":\"nota C\",\"daSaldare\":true,\"updatedAt\":2000,\"siti\":[{\"id\":\"5d5d5d5d5d5d5d5d\",\"nome\":\"Logo\",\"url\":\"\",\"totale\":400.0,\"dataInizio\":\"2026-05-05\",\"dataFine\":\"\",\"note\":\"\",\"segnalatoreId\":\"7b7b7b7b7b7b7b7b\",\"presentatore\":\"Sara Neri\",\"presentatoreTel\":\"320 9998887\",\"provvigione\":40.0,\"provvigionePagata\":true,\"lavoroFinito\":true,\"provvigionePagataIl\":\"2026-05-20\",\"updatedAt\":2100,\"acconti\":[{\"id\":\"ad01ad01ad01ad01\",\"importo\":400.0,\"data\":\"2026-05-06\",\"note\":\"\",\"updatedAt\":2200}]},{\"id\":\"5e5e5e5e5e5e5e5e\",\"nome\":\"Biglietti\",\"url\":\"\",\"totale\":90.0,\"dataInizio\":\"\",\"dataFine\":\"\",\"note\":\"\",\"segnalatoreId\":\"\",\"presentatore\":\"\",\"presentatoreTel\":\"\",\"provvigione\":0.0,\"provvigionePagata\":false,\"lavoroFinito\":false,\"provvigionePagataIl\":\"\",\"updatedAt\":2150,\"acconti\":[]}]},{\"id\":\"b2b2b2b2b2b2b2b2\",\"nome\":\"Zeta Srl\",\"nomeWA\":\"\",\"telefono\":\"\",\"email\":\"\",\"note\":\"\",\"daSaldare\":false,\"updatedAt\":3000,\"siti\":[]},{\"id\":\"b3b3b3b3b3b3b3b3\",\"nome\":\"Niccolò Ünal 😀\",\"nomeWA\":\"Niccolò\",\"telefono\":\"+39 347 0000000\",\"email\":\"\",\"note\":\"àèìòù \\\"virgolette\\\" \\\\ / \\n riga\",\"daSaldare\":false,\"updatedAt\":4000,\"siti\":[{\"id\":\"5c5c5c5c5c5c5c5c\",\"nome\":\"E-commerce\",\"url\":\"\",\"totale\":3200.75,\"dataInizio\":\"\",\"dataFine\":\"\",\"note\":\"PAGATO\",\"segnalatoreId\":\"\",\"presentatore\":\"\",\"presentatoreTel\":\"\",\"provvigione\":0.0,\"provvigionePagata\":false,\"lavoroFinito\":false,\"provvigionePagataIl\":\"\",\"updatedAt\":4100,\"acconti\":[]}]}],\"segnalatori\":[{\"id\":\"1b1b1b1b1b1b1b1b\",\"nome\":\"Luca Bianchi\",\"telefono\":\"340 1112223\",\"note\":\"\",\"updatedAt\":900},{\"id\":\"7b7b7b7b7b7b7b7b\",\"nome\":\"Sara Neri\",\"telefono\":\"320 9998887\",\"note\":\"aggiornata\",\"updatedAt\":700}],\"eliminati\":[]}}",
+ "impronta": "3026ec9d4c2540074658245b19d3b6ac5af9717f7ae69a007ee7ca367a79ba46",
+ "esporta_backup": "{\n  \"clienti\": [\n    {\n      \"id\": \"1\",\n      \"nome\": \"  mario   ROSSI \",\n      \"nomeWA\": \"Mariolino\",\n      \"telefono\": \"333 1234567\",\n      \"email\": \"\",\n      \"note\": \"dal telefono\",\n      \"daSaldare\": false,\n      \"siti\": [\n        {\n          \"id\": \"1\",\n          \"nome\": \"Sito vetrina\",\n          \"url\": \"rossi.it\",\n          \"totale\": 1500.0,\n          \"dataInizio\": \"2026-01-10\",\n          \"dataFine\": \"\",\n          \"note\": \"\",\n          \"presentatore\": \"Luca Bianchi\",\n          \"presentatoreTel\": \"340 1112223\",\n          \"provvigione\": 150.0,\n          \"provvigionePagata\": false,\n          \"lavoroFinito\": false,\n          \"provvigionePagataIl\": \"\",\n          \"acconti\": [\n            {\n              \"id\": \"1\",\n              \"importo\": 500.0,\n              \"data\": \"2026-01-10\",\n              \"note\": \"primo\"\n            },\n            {\n              \"id\": \"2\",\n              \"importo\": 300.5,\n              \"data\": \"2026-02-01\",\n              \"note\": \"\"\n            },\n            {\n              \"id\": \"3\",\n              \"importo\": 200.0,\n              \"data\": \"2026-03-03\",\n              \"note\": \"\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"id\": \"2\",\n      \"nome\": \"Anna Verdi\",\n      \"nomeWA\": \"\",\n      \"telefono\": \"\",\n      \"email\": \"anna@example.com\",\n      \"note\": \"nota C\",\n      \"daSaldare\": true,\n      \"siti\": [\n        {\n          \"id\": \"2\",\n          \"nome\": \"Logo\",\n          \"url\": \"\",\n          \"totale\": 400.0,\n          \"dataInizio\": \"2026-05-05\",\n          \"dataFine\": \"\",\n          \"note\": \"\",\n          \"presentatore\": \"Sara Neri\",\n          \"presentatoreTel\": \"320 9998887\",\n          \"provvigione\": 40.0,\n          \"provvigionePagata\": true,\n          \"lavoroFinito\": true,\n          \"provvigionePagataIl\": \"2026-05-20\",\n          \"acconti\": [\n            {\n              \"id\": \"4\",\n              \"importo\": 400.0,\n              \"data\": \"2026-05-06\",\n              \"note\": \"\"\n            }\n          ]\n        },\n        {\n          \"id\": \"3\",\n          \"nome\": \"Biglietti\",\n          \"url\": \"\",\n          \"totale\": 90.0,\n          \"dataInizio\": \"\",\n          \"dataFine\": \"\",\n          \"note\": \"\",\n          \"presentatore\": \"\",\n          \"presentatoreTel\": \"\",\n          \"provvigione\": 0.0,\n          \"provvigionePagata\": false,\n          \"lavoroFinito\": false,\n          \"provvigionePagataIl\": \"\",\n          \"acconti\": []\n        }\n      ]\n    },\n    {\n      \"id\": \"4\",\n      \"nome\": \"Niccolò Ünal 😀\",\n      \"nomeWA\": \"Niccolò\",\n      \"telefono\": \"+39 347 0000000\",\n      \"email\": \"\",\n      \"note\": \"àèìòù \\\"virgolette\\\" \\\\ / \\n riga\",\n      \"daSaldare\": false,\n      \"siti\": [\n        {\n          \"id\": \"4\",\n          \"nome\": \"E-commerce\",\n          \"url\": \"\",\n          \"totale\": 3200.75,\n          \"dataInizio\": \"\",\n          \"dataFine\": \"\",\n          \"note\": \"PAGATO\",\n          \"presentatore\": \"\",\n          \"presentatoreTel\": \"\",\n          \"provvigione\": 0.0,\n          \"provvigionePagata\": false,\n          \"lavoroFinito\": false,\n          \"provvigionePagataIl\": \"\",\n          \"acconti\": []\n        }\n      ]\n    },\n    {\n      \"id\": \"3\",\n      \"nome\": \"Zeta Srl\",\n      \"nomeWA\": \"\",\n      \"telefono\": \"\",\n      \"email\": \"\",\n      \"note\": \"\",\n      \"daSaldare\": false,\n      \"siti\": []\n    }\n  ],\n  \"segnalatori\": [\n    {\n      \"nome\": \"Luca Bianchi\",\n      \"telefono\": \"340 1112223\",\n      \"note\": \"\"\n    },\n    {\n      \"nome\": \"Sara Neri\",\n      \"telefono\": \"320 9998887\",\n      \"note\": \"aggiornata\"\n    }\n  ]\n}"
+}

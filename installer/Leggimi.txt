@@ -1,0 +1,44 @@
+tk-acconti - acconti dei clienti e provvigioni dei segnalatori
+==============================================================
+
+COME SI USA
+1. Estrai questa cartella dove vuoi (Documenti, Desktop, anche una pennetta USB).
+2. Doppio clic su "Avvia tk-acconti.cmd" la prima volta. Al primo avvio compare nella cartella
+   l'icona "tk-acconti": da lì in poi usa quella. Se sposti la cartella, riavvia dal .cmd.
+3. "Nuovo cliente" in alto; nella scheda del cliente aggiungi i progetti e in ogni progetto gli
+   acconti versati. In "Segnalatori" chi ti ha portato il lavoro e le sue provvigioni; i riepiloghi
+   per il cliente e i messaggi al segnalatore partono in chat con un clic.
+
+CON IL TELEFONO E GLI ALTRI COMPUTER (FACOLTATIVO)
+In Impostazioni premi «Collega Google Drive» e accedi con il tuo account Google. tk-acconti salva i
+dati nello spazio riservato a lui nel tuo Drive (o nella cartella che scegli) e non vede gli altri
+tuoi file. Collega lo stesso account nell'app tk-acconti per Android e iPhone e sugli altri computer:
+clienti, progetti, acconti e segnalatori restano uguali dappertutto. La sincronizzazione parte da
+sola dopo ogni modifica; F5 la fa subito. Senza Google Drive tk-acconti funziona lo stesso.
+
+BACKUP
+Impostazioni -> Backup dei dati: «Esporta» salva un file JSON con tutto, «Importa» lo ricarica
+(legge anche i backup del vecchio plugin per WordPress e dell'app per telefono).
+
+COSA RESTA SUL COMPUTER
+- Tutto nella cartella "Dati", accanto ad "app": clienti, progetti, acconti, segnalatori e impostazioni.
+- Gli aggiornamenti automatici sostituiscono solo la cartella "app": "Dati" non viene toccata.
+
+COSA VA IN RETE
+- Google Drive, solo se lo colleghi: i tuoi dati di tk-acconti, nel tuo account.
+- pietrodefilippis.it: controllo degli aggiornamenti; statistiche anonime solo se le permetti
+  (nome, versione, sistema e un codice casuale, una volta al giorno; si cambiano in Informazioni).
+
+SE WINDOWS BLOCCA L'AVVIO
+Tasto destro sul file ZIP scaricato -> Proprieta' -> spunta "Sblocca" -> OK, poi estrai di nuovo.
+
+LICENZA
+tk-acconti è software libero: GNU Affero General Public License v3.0 (AGPL-3.0), senza alcuna
+garanzia. Tutte le funzioni per tutti; una donazione è libera e non sblocca nulla.
+Codice sorgente: https://github.com/tecnikgeek-repo/tk-acconti-desktop
+Licenze dei componenti inclusi: cartella "app\licenze" (e Informazioni -> Licenze e codice sorgente).
+Il nome tk-acconti e il logo non sono coperti dalla licenza (AGPL sez. 7): una versione
+modificata deve avere un nome diverso.
+
+Sviluppato da TecnikGeek - https://pietrodefilippis.it
+Termini: https://pietrodefilippis.it/termini-e-condizioni/
