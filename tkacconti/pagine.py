@@ -13,8 +13,8 @@ from tkacconti import ACCENTO, ACCENTO_CHIARO, ACCENTO_SCURO, ACCENTO_TESTO
 from tkacconti.comuni import (ROSSO_CHIARO, VERDE, VERDE_CHIARO, Campo, Pagina, apri_url, avatar, card,
                               casella_ricerca, colonne, info_riga, pilla, titolo_card, titolo_sezione)
 from tkacconti.formati import data_breve, data_ora, euro, leggi_importo, oggi, per_campo
-from tkacconti.grafica import (GRIGIO_200, GRIGIO_300, GRIGIO_400, GRIGIO_500, NAVY, ROSSO, CalendarioTk, Cliccabile,
-                               StatoVuoto, TkDialog, avviso, conferma, ic, mini, pulsante, scegli)
+from tkacconti.grafica import (GRIGIO_200, GRIGIO_300, GRIGIO_400, GRIGIO_500, NAVY, ROSSO, Barre, CalendarioTk, Cliccabile,
+                               StatoVuoto, TkDialog, avviso, conferma, ic, mini, pulsante, riepilogo, scegli)
 from tkacconti.modelli import (CONCLUSO, DA_MATURARE, DA_SALDARE, IN_CORSO, LAVORO_FINITO, PAGATA, Acconto, Cliente,
                                ETICHETTE_PROVVIGIONE, Progetto, Segnalatore)
 from tkacconti.whatsapp import apri_whatsapp, etichetta_whatsapp_segnalatore, messaggio_segnalatore, riepilogo_cliente
@@ -286,46 +286,22 @@ class PaginaHome(Pagina):
         incassato = sum(c.incassato for c in clienti)
         n_da_saldare = sum(1 for c in clienti if c.categoria == DA_SALDARE)
 
-        # riquadro navy: da incassare e le tre cifre (come la testata del telefono)
-        box = QWidget(objectName="kpi")
-        box.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
-        box.setStyleSheet("QWidget#kpi { background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #0f172a,"
-                          "stop:.6 #1e293b,stop:1 #334155); border-radius:16px; }")
-        bv = QHBoxLayout(box)
-        bv.setContentsMargins(22, 18, 22, 18)
-        bv.setSpacing(16)
-        sx = QVBoxLayout()
-        sx.setSpacing(2)
-        l = QLabel("DA INCASSARE")
-        l.setStyleSheet(f"color:{GRIGIO_300}; font-size:11.5px; font-weight:800; letter-spacing:1px;")
-        sx.addWidget(l)
-        g = QLabel(euro(max(0.0, totale - incassato)))
-        g.setStyleSheet("color:#fff; font-size:38px; font-weight:800;")
-        sx.addWidget(g)
-        s = QLabel(f"su {euro(totale)} di lavori concordati")
-        s.setStyleSheet(f"color:{GRIGIO_300}; font-size:12.5px; font-weight:600;")
-        sx.addWidget(s)
-        bv.addLayout(sx, 2)
-        for valore, etich, f in ((euro(incassato), "Incassato", lambda: self._filtra("tutti")),
-                                 (str(len(clienti)), "Clienti", lambda: self._filtra("tutti")),
-                                 (str(n_da_saldare), "Da saldare", lambda: self._filtra(DA_SALDARE))):
-            k = QPushButton()
-            k.setCursor(Qt.CursorShape.PointingHandCursor)
-            k.setStyleSheet("QPushButton { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.10);"
-                            " border-radius:14px; min-width:96px; min-height:70px; text-align:left; padding:0 16px; }"
-                            "QPushButton:hover { background:rgba(255,255,255,.14); }")
-            kv = QVBoxLayout(k)
-            kv.setContentsMargins(16, 10, 16, 10)
-            kv.setSpacing(0)
-            x = QLabel(valore)
-            x.setStyleSheet("color:#fff; font-size:19px; font-weight:800; background:transparent;")
-            kv.addWidget(x)
-            y = QLabel(etich)
-            y.setStyleSheet(f"color:{GRIGIO_300}; font-size:11.5px; font-weight:600; background:transparent;")
-            kv.addWidget(y)
-            k.clicked.connect(f)
-            bv.addWidget(k, 1)
-        self.corpo.addWidget(box)
+        # incassi degli ultimi 12 mesi, dal più vecchio a questo
+        ora = datetime.now()
+        mesi = [divmod(ora.year * 12 + ora.month - 1 - i, 12) for i in range(11, -1, -1)]
+        incassi = dict.fromkeys(mesi, 0.0)
+        for c in clienti:
+            for pc in c.progetti:
+                for x in pc.acconti:
+                    d = datetime.fromtimestamp(x.data / 1000)
+                    if (d.year, d.month - 1) in incassi:
+                        incassi[d.year, d.month - 1] += x.importo
+        self.corpo.addWidget(riepilogo(
+            [("Da incassare", euro(max(0.0, totale - incassato)), f"su {euro(totale)} di lavori", None),
+             ("Incassato", euro(incassato), "", lambda: self._filtra("tutti")),
+             ("Clienti", len(clienti), "", lambda: self._filtra("tutti")),
+             ("Da saldare", n_da_saldare, "", lambda: self._filtra(DA_SALDARE))],
+            Barre("Incassi, ultimi 12 mesi", [("GFMAMGLASOND"[m], v) for (_, m), v in incassi.items()])))
         self.corpo.addWidget(self._card_segnalatori())
 
         # clienti: filtri e ricerca
