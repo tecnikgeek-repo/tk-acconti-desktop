@@ -1,0 +1,159 @@
+name: Pacchetto Microsoft Store di prova
+# Solo prova: non pubblica niente e non tocca i pacchetti scaricabili dal sito.
+on:
+  push:
+    branches: [store]
+permissions:
+  contents: read
+jobs:
+  msix:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install "pyside6-essentials==6.12.*" certifi nuitka
+      # client OAuth «App desktop» dal segreto del repo, mai scritto nel codice
+      - name: Accesso a Google Drive
+        env:
+          TK_ACCONTI_OAUTH: ${{ secrets.TK_ACCONTI_OAUTH }}
+        shell: bash
+        run: python -c "import json,os; j=json.loads(os.environ['TK_ACCONTI_OAUTH']); open('tkacconti/_oauth.py','w').write('CLIENT_ID = %r' % j['client_id'] + chr(10) + 'CLIENT_SECRET = %r' % j['client_secret'] + chr(10))"
+      - name: Il programma dal sorgente funziona come prima
+        shell: pwsh
+        timeout-minutes: 8
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          New-Item -ItemType Directory dist,prove | Out-Null
+          foreach ($t in 'prova_lingue','test_core','test_sincro','prova_formati') {
+            python tests\$t.py
+            if ($LASTEXITCODE) { throw "$t non riuscito" }
+          }
+          python run.py --selftest "$PWD\dist\sorgente.png"
+          Get-Content dist\sorgente-esito.txt
+          if ((Get-Content dist\sorgente-esito.txt -Raw) -notmatch '^OK') { throw "selftest del sorgente fallito" }
+      - name: Compilazione con Nuitka
+        run: python pacchetti/nuitka/fai_nuitka.py
+      - name: Prova del programma compilato, fuori dallo Store, in ogni lingua
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          foreach ($l in 'it','en','fr','es','ru','zh') {
+            $env:TKACCONTI_LINGUA = $l
+            $p = Start-Process compilato\tk-acconti\tk-acconti.exe -ArgumentList '--selftest',"`"$PWD\dist\$l.png`"" -PassThru
+            if (-not $p.WaitForExit(120000)) { throw "il programma compilato non risponde in $l" }
+            $e = Get-Content "dist\$l-esito.txt" -Raw; "${l}: $e"
+            if ($e -notmatch '^OK') { throw "selftest del compilato fallito in $l" }
+          }
+      - name: Pacchetto Store
+        shell: pwsh
+        run: |
+          python pacchetti/store/fai_msix.py
+          if ($LASTEXITCODE -ne 0) { throw "pacchetto non riuscito" }
+          Copy-Item dist\*.msix prove\
+          $v = python -c "from tkacconti import VERSION as v;a=v.split('.');print('.'.join(a[:2]+[str(int(a[2])+1)]))"
+          python pacchetti/store/fai_msix.py $v
+          if ($LASTEXITCODE -ne 0) { throw "secondo pacchetto non riuscito" }
+          Move-Item "dist\tk-acconti-store-$v.msix" prove\
+      - name: Firma usa e getta, valida solo su questa macchina
+        shell: powershell
+        run: |
+          $c = New-SelfSignedCertificate -Type CodeSigningCert -Subject 'CN=tk-acconti Prova' -CertStoreLocation Cert:\CurrentUser\My
+          Export-Certificate -Cert $c -FilePath prova.cer | Out-Null
+          Import-Certificate -FilePath prova.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          Import-Certificate -FilePath prova.cer -CertStoreLocation Cert:\LocalMachine\Root | Out-Null
+          $st = (Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\10.*\x64\signtool.exe' | Select-Object -Last 1).FullName
+          Get-ChildItem prove\*.msix | ForEach-Object { & $st sign /fd SHA256 /sha1 $c.Thumbprint $_.FullName; if ($LASTEXITCODE) { throw "firma non riuscita" } }
+      - name: Installazione, dati del sito, accesso a Google, aggiornamento, disinstallazione
+        shell: powershell
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # dati di chi usava la versione scaricata dal sito
+          $sito = "$env:LOCALAPPDATA\Programs\tk-acconti\Dati"; New-Item -ItemType Directory -Force $sito | Out-Null
+          $env:TKACCONTI_DATA = $sito; python tests\dati_del_sito.py; if ($LASTEXITCODE) { throw 'dati del sito' }
+          Remove-Item Env:TKACCONTI_DATA
+          $primaHash = (Get-FileHash "$sito\tk_acconti.db").Hash
+          $D = "$env:USERPROFILE\Documents\prova-store"; New-Item -ItemType Directory -Force $D | Out-Null
+          $m = Get-ChildItem prove\*.msix | Sort-Object Name
+          function Prova($fase) {
+            $p = Get-AppxPackage TecnikGeek.tk-acconti.Prova
+            Invoke-CommandInDesktopPackage -PackageFamilyName $p.PackageFamilyName -AppId TkAcconti -Command "$($p.InstallLocation)\tk-acconti.exe" -Args "--prova-store $fase `"$D`""
+            $fatto = $false
+            foreach ($i in 1..120) {
+              if (Test-Path "$D\$fase.json") { break }
+              if (-not $fatto -and (Test-Path "$D\$fase-accesso.txt")) {
+                # la risposta di Google quando l'utente dice di no: arriva da fuori del pacchetto, come dal browser
+                $u = Get-Content "$D\$fase-accesso.txt" -Raw
+                if ($u -notmatch '^https://accounts\.google\.com/.*redirect_uri=([^&]+)') { throw "indirizzo inatteso" }
+                $r = [uri]::UnescapeDataString($Matches[1])
+                $w = Invoke-WebRequest -UseBasicParsing "$r/?error=access_denied&state=x"
+                "ritorno da $r : $($w.StatusCode), $($w.RawContentLength) byte" | Write-Host; $fatto = $true
+              }
+              Start-Sleep 1
+            }
+            if (-not (Test-Path "$D\$fase.json")) { throw "la prova $fase non ha risposto" }
+            Start-Sleep 2; Copy-Item "$D\$fase.json" "dist\store-$fase.json"
+            Get-Content "$D\$fase.json" -Encoding UTF8 | Write-Host
+            Get-Content "$D\$fase.json" -Encoding UTF8 -Raw | ConvertFrom-Json
+          }
+          $no = @()
+          Add-AppxPackage $m[0].FullName
+          $a = Prova prima
+          $vera = "$env:LOCALAPPDATA\Packages\$((Get-AppxPackage TecnikGeek.tk-acconti.Prova).PackageFamilyName)\LocalState\Dati\tk_acconti.db"
+          if (-not (Test-Path $vera)) { $no += 'i dati non sono dove dice il programma' }
+          Add-AppxPackage $m[1].FullName
+          $b = Prova dopo
+          $tutti = 'da_store','certificati','client_google','google_raggiungibile','finestra','backup_nei_documenti','accesso_google_torna_al_programma'
+          foreach ($k in $tutti + 'dati_ripresi','segreto_ripreso','nome_dispositivo_nuovo','scrive_dati') { if ($a.$k -ne $true) { $no += "prima: $k" } }
+          foreach ($k in $tutti + 'dati_conservati') { if ($b.$k -ne $true) { $no += "dopo: $k" } }
+          foreach ($x in $a,$b) { if ($x.aggiornamenti_interni -ne $false) { $no += "$($x.fase): aggiornamenti interni accesi" } }
+          Get-AppxPackage TecnikGeek.tk-acconti.Prova | Remove-AppxPackage
+          if ((Get-FileHash "$sito\tk_acconti.db").Hash -ne $primaHash) { $no += 'i dati della versione del sito sono cambiati' }
+          Remove-Item "$env:LOCALAPPDATA\Programs\tk-acconti" -Recurse -Force
+          if ($no) { throw ($no -join '; ') }
+      - name: Apertura dal menu Start
+        if: always()
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-AppxPackage (Get-ChildItem prove\*.msix | Sort-Object Name)[0].FullName
+          $p = Get-AppxPackage TecnikGeek.tk-acconti.Prova
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $t = Get-Date; explorer.exe "shell:AppsFolder\$($p.PackageFamilyName)!TkAcconti"; $w = $null
+          foreach ($i in 1..160) { $w = Get-Process tk-acconti -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }; if ($w) { break }; Start-Sleep -Milliseconds 250 }
+          if (-not $w) { throw "tk-acconti non si apre" }
+          "finestra in $([math]::Round(((Get-Date)-$t).TotalSeconds,1)) s: $($w.MainWindowTitle -join ' | ')"
+          Start-Sleep 5
+          function Foto($nome) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $g = New-Object System.Drawing.Bitmap $b.Width,$b.Height
+            [System.Drawing.Graphics]::FromImage($g).CopyFromScreen(0,0,0,0,$g.Size); $g.Save("$PWD\dist\$nome.png")
+          }
+          Foto 'avvio-benvenuto'
+          [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 4; Foto 'avvio-finestra'
+          if (-not (Get-Process tk-acconti -ErrorAction SilentlyContinue)) { throw 'si è chiuso da solo' }
+          Get-Process tk-acconti | Stop-Process -Force; Start-Sleep 2
+          $p | Remove-AppxPackage
+      - name: Controllo di certificazione Microsoft (WACK)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 20
+        shell: powershell
+        run: |
+          $k = 'C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcert.exe'
+          if (-not (Test-Path $k)) { "WACK non presente"; exit 0 }
+          & $k reset | Out-Null
+          & $k test -appxpackagepath (Get-ChildItem prove\*.msix | Sort-Object Name)[0].FullName -reportoutputpath "$PWD\dist\wack.xml"
+          [xml]$x = Get-Content "$PWD\dist\wack.xml"
+          "ESITO GENERALE: $($x.REPORT.OVERALL_RESULT)"
+          $x.SelectNodes('//TEST') | ForEach-Object { "$($_.RESULT.InnerText) | opz=$($_.OPTIONAL) | $($_.NAME)"; if ($_.RESULT.InnerText -ne 'PASS') { $_.MESSAGES.MESSAGE | Select-Object -First 6 | ForEach-Object { "    $($_.TEXT)" } } }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-prova
+          retention-days: 14
+          path: |
+            dist/

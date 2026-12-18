@@ -22,6 +22,7 @@ def formati_come_l_app():
     uguale(leggi_importo("1.234,56"), 1234.56)
     uguale(leggi_importo("1234.5"), 1234.5)
     uguale(leggi_importo("1500 €"), 1500)
+    uguale(leggi_importo("1.500 €"), 1500)
     uguale(data_iso(da_iso("2026-03-07")), "2026-03-07")
     uguale(da_iso(""), 0)
     uguale(data_breve(da_iso("2026-05-05")), "5 mag 2026")

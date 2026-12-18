@@ -131,6 +131,8 @@ def leggi_importo(s):
             t = t.replace(",", "")
         else:
             t = t.replace(",", ".")
+    elif punto and DECIMALI == "," and re.fullmatch(r"-?\d{1,3}(\.\d{3})+", t):
+        t = t.replace(".", "")  # «1.500» sono millecinquecento, non uno e mezzo
     try:
         v = float(t)
     except ValueError:
