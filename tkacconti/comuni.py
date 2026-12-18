@@ -53,7 +53,7 @@ def codice_articolo(codice):
 
 def avatar(nome, lato=42):
     """Avatar a iniziali, colore fisso per nome (lo stesso calcolo del telefono)."""
-    parole = [p for p in nome.strip().split() if p][:2]
+    parole = [p for p in (x.lstrip("«»“”„\"'‘’(《「") for x in nome.split()) if p][:2]  # «Melograno» → M
     iniziali = "".join(p[0].upper() for p in parole) or "?"
     h = 0
     for cu in _code_units(nome.lower()):
