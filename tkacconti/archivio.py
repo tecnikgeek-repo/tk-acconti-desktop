@@ -9,6 +9,7 @@ import threading
 from tkacconti.formati import adesso, da_iso, data_iso, nuovo_uid
 from tkacconti.modelli import (Acconto, Cliente, ClienteCompleto, Progetto, ProgettoConAcconti, Segnalatore,
                                SegnalatoreConProgetti)
+from tkacconti.lingua import T
 
 NOME_DATABASE = "tk_acconti.db"
 VERSIONE_DATABASE = 4
@@ -345,7 +346,7 @@ class Archivio:
         except (ValueError, TypeError):
             radice = None
         if not isinstance(radice, dict) or not isinstance(radice.get("clienti"), list):
-            raise Avviso("Il file non è un backup di Acconti")
+            raise Avviso(T("Il file non è un backup di Acconti"))
         clienti_j = _lista(radice["clienti"])
         segn_j = _lista(radice.get("segnalatori"))
 

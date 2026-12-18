@@ -175,10 +175,11 @@ def apri_percorso(path):
 def install_linux_menu():
     """Linux: voce «tk-acconti» nel menu delle applicazioni con l'icona (si corregge da sola se l'AppImage
     viene spostato, sparisce se viene cancellato)."""
+    from tkacconti.lingua import T  # qui: lingua.py legge le impostazioni da questo modulo
     icon = os.path.join(getattr(sys, "_MEIPASS", APP_ROOT), "assets", "tk-acconti-512.png")
     return tk_linux.installa_menu(LINUX_DESKTOP_ID, APP_TITLE,
-                                  "Acconti dei clienti e provvigioni dei segnalatori (TecnikGeek)", "Office;Finance;", icon,
-                                  nome_generico="Acconti e incassi",
+                                  T("Acconti dei clienti e provvigioni dei segnalatori (TecnikGeek)"), "Office;Finance;", icon,
+                                  nome_generico=T("Acconti e incassi"),
                                   parole="acconti;clienti;progetti;incassi;segnalatori;provvigioni;whatsapp;")
 
 

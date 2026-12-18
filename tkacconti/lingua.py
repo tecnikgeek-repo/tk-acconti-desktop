@@ -14,7 +14,7 @@ LINGUE = (("en", "English"), ("fr", "Français"), ("es", "Español"), ("ru", "Р
           ("it", "Italiano"))
 CODICI = tuple(c for c, _ in LINGUE)
 PAYPAL = {"en": "en_US", "fr": "fr_FR", "es": "es_ES", "ru": "ru_RU", "zh": "zh_CN", "it": "it_IT"}
-_PEZZI = re.compile(r"^(\s*)(.*?)((?: \((?:Ctrl|⌘|F\d)[^)]*\))?\s*)$", re.S)
+_PEZZI = re.compile(r"^(\s*)(.*?)((?: \((?:Ctrl|⌘|F\d|Esc)[^)]*\))?\s*)$", re.S)
 
 
 def _impostazioni():

@@ -4,6 +4,7 @@ import sys
 import tempfile
 import traceback
 
+os.environ.setdefault("TKACCONTI_LINGUA", "it")  # i risultati attesi sono in italiano
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from tkacconti.archivio import Archivio, apri_database  # noqa: E402

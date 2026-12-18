@@ -456,7 +456,7 @@ class PaginaCliente(Pagina):
         r.addStretch(1)
         col.addLayout(r)
         n = len(cc.progetti)
-        col.addWidget(testo(f"{n} {'progetto' if n == 1 else 'progetti'}", GRIGIO_500, 12))
+        col.addWidget(testo("1 progetto" if n == 1 else f"{n} progetti", GRIGIO_500, 12))
         h.addLayout(col, 1)
         v.addLayout(h)
         v.addSpacing(8)
@@ -713,8 +713,8 @@ class PaginaProgetto(Pagina):
         b.setMinimumHeight(48)
         c1.addWidget(b)
 
-        c2.addWidget(titolo_sezione("Acconti · " + ("nessuno" if not acconti else
-                                                    f"{len(acconti)} · ultimo {data_breve(acconti[0].data)}")))
+        c2.addWidget(titolo_sezione("Acconti · nessuno" if not acconti else
+                                   f"Acconti · {len(acconti)} · ultimo {data_breve(acconti[0].data)}"))
         if not acconti:
             c2.addWidget(StatoVuoto("euro", "Nessun acconto", "Premi «Acconto» per registrare il primo pagamento"))
         for a in acconti:
@@ -1200,7 +1200,7 @@ class PaginaModificaSegnalatore(Pagina):
 class PaginaImpostazioni(Pagina):
     def __init__(self, ctx):
         super().__init__(ctx, "Impostazioni")
-        self.l_sotto.setText("Google Drive e backup dei dati")
+        self.l_sotto.setText("Google Drive, lingua e backup dei dati")
 
     def riempi(self):
         w, (sx, dx) = colonne(1, 1)
@@ -1247,7 +1247,8 @@ class PaginaImpostazioni(Pagina):
         altri, ultimo = intero("drive_altri"), intero("drive_ultimo_altri")
         v.addWidget(info_riga("Altri dispositivi", "nessuno: collega gli altri con la stessa email" if altri == 0 else
                               f"{altri}" + (f", ultimo invio {data_ora(ultimo)}" if ultimo else "")))
-        if r.esito.startswith("Ricollega"):
+        if r.esito in ("Ricollega Google Drive dalle Impostazioni.",
+                       "Ricollega Google Drive dalle Impostazioni: serve il permesso per la cartella scelta."):
             v.addWidget(pulsante("Ricollega Google Drive", ctx.collega_drive, "collega", "accento", "#ffffff"))
         b = QHBoxLayout()
         b.setSpacing(8)
@@ -1270,7 +1271,7 @@ class PaginaImpostazioni(Pagina):
         nomi = dict((("auto", "Automatica (come il sistema)"),) + lingua.LINGUE)
         v.addWidget(testo("Lingua dei menu, dei messaggi e dei riepiloghi in chat. Cambia alla prossima apertura.",
                           a_capo=True))
-        b = pulsante(T(nomi[attuale]) if attuale == "auto" else nomi[attuale], self._scegli_lingua, "sito", "")
+        b = pulsante(nomi[attuale], self._scegli_lingua, "sito", "")
         v.addWidget(b)
         return k
 
@@ -1331,9 +1332,10 @@ class PaginaImpostazioni(Pagina):
         self.ctx.impostazioni.setValue("cartella_backup", os.path.dirname(percorso))
         if not conferma(self.ctx.finestra, "Importare il backup?",
                         f"Tutti i dati di questo computer verranno sostituiti con quelli del file "
-                        f"«{os.path.basename(percorso)}»" +
-                        (", anche sugli altri dispositivi collegati a Google Drive." if self.ctx.impostazioni.drive
-                         else "."), si="Importa"):
+                        f"«{os.path.basename(percorso)}», anche sugli altri dispositivi collegati a Google Drive."
+                        if self.ctx.impostazioni.drive else
+                        f"Tutti i dati di questo computer verranno sostituiti con quelli del file "
+                        f"«{os.path.basename(percorso)}».", si="Importa"):
             return
         from tkacconti.archivio import Avviso
         try:

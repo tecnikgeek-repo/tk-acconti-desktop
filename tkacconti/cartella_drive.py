@@ -215,4 +215,4 @@ def scegli_cartella(win):
     if errore:
         avviso(win, errore)
     else:
-        win.avvisa(f"Fatto: i dati ora sono {dove}.")
+        win.avvisa(f"Fatto: i dati sono stati spostati {dove}.")
