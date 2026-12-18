@@ -812,7 +812,7 @@ class MainWindow(QMainWindow):
                 scrivi_log(f"download aggiornamento: {msg}")
                 avviso(self, T("Aggiornamento non riuscito: controlla la connessione e riprova."))
         prog.annullato.connect(t.cancel)
-        t.progress.connect(lambda d, tot: prog.avanzamento(d, tot, f"{dimensione(int(d))} di {dimensione(int(tot))}"))
+        t.progress.connect(lambda d, tot: prog.avanzamento(d, tot, T("{0} di {1}", dimensione(int(d)), dimensione(int(tot)))))
         t.ok.connect(ok)
         t.failed.connect(ko)
         t.start()
@@ -897,6 +897,10 @@ def main():
     argv = sys.argv[1:]
     if "--update-test" in argv:
         sys.exit(cli_update_test(argv))
+    if "--prova-store" in argv:  # collaudo della versione Store (.github/workflows/store-prova.yml)
+        from tkacconti import prova_store
+        i = argv.index("--prova-store")
+        prova_store.run(argv[i + 1], argv[i + 2])
     selftest = argv[argv.index("--selftest") + 1] if "--selftest" in argv else ""
     if selftest:
         import tempfile

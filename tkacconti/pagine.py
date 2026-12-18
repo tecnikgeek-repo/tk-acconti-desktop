@@ -370,7 +370,7 @@ class PaginaHome(Pagina):
         col.addLayout(r1)
         r2 = QHBoxLayout()
         r2.addWidget(testo(descr, GRIGIO_500, 12), 1)
-        r2.addWidget(testo(f"{euro(cc.incassato)} su {euro(cc.totale)}", GRIGIO_500, 12))
+        r2.addWidget(testo(T("{0} su {1}", euro(cc.incassato), euro(cc.totale)), GRIGIO_500, 12))
         col.addLayout(r2)
         col.addSpacing(4)
         col.addWidget(Barra(perc, colore_avanzamento(perc, cc.categoria == DA_SALDARE)))
@@ -511,7 +511,7 @@ class PaginaCliente(Pagina):
         h.addWidget(mini("cestino", T("Elimina progetto"), lambda: self._elimina_progetto(p), ROSSO))
         v.addLayout(h)
         r = QHBoxLayout()
-        r.addWidget(testo(f"{euro(pc.totale_pagato)} su {euro(p.totale)}", GRIGIO_500, 12), 1)
+        r.addWidget(testo(T("{0} su {1}", euro(pc.totale_pagato), euro(p.totale)), GRIGIO_500, 12), 1)
         if p.dataFine > 0:
             r.addWidget(testo(T("consegna {0}", data_breve(p.dataFine)), GRIGIO_500, 11.5))
         v.addLayout(r)
@@ -539,7 +539,7 @@ class PaginaModificaCliente(Pagina):
             nome_wa = cognome = ""
         self.f = {"nomeWA": Campo(T("Nome (per i messaggi) *"), nome_wa),
                   "cognome": Campo(T("Cognome / Ragione sociale"), cognome),
-                  "telefono": Campo(T("Telefono (per i messaggi)"), c.telefono, suggerimento="es. 333 1234567"),
+                  "telefono": Campo(T("Telefono (per i messaggi)"), c.telefono, suggerimento=T("es. 333 1234567")),
                   "email": Campo(T("Email"), c.email), "note": Campo(T("Note"), c.note, righe=3)}
         self.f["nomeWA"].cambiato.connect(lambda _: self.f["nomeWA"].errore(""))
         self.azioni.addWidget(pulsante(T("Salva"), self._salva, "spunta", "accento", "#ffffff", T("Salva (Ctrl+S)")))
@@ -756,7 +756,7 @@ def dialogo_acconto(ctx, progetto_id, acconto):
     et.setObjectName("asotto")
     d.corpo.addWidget(et)
     importo = QLineEdit(per_campo(acconto.importo) if acconto is not None and acconto.importo > 0 else "")
-    importo.setPlaceholderText("es. 500")
+    importo.setPlaceholderText(T("es. 500"))
     d.corpo.addWidget(importo)
     err = QLabel("")
     err.setStyleSheet("color:#fca5a5; font-size:12.5px; font-weight:700;")
@@ -816,10 +816,10 @@ class PaginaModificaProgetto(Pagina):
         self.l_sotto.setText(cc.cliente.nome if cc else "")
         self.f = {"nome": Campo(T("Nome progetto *"), p.nome), "url": Campo(T("Sito / indirizzo"), p.url),
                   "totale": Campo(T("Totale concordato (€) *"), per_campo(p.totale) if p.totale > 0 else "",
-                                  suggerimento="es. 1500"),
+                                  suggerimento=T("es. 1500")),
                   "note": Campo(T("Note"), p.note, righe=3),
                   "provvigione": Campo(T("Provvigione (€)"), per_campo(p.provvigione) if p.provvigione > 0 else "",
-                                       suggerimento="es. 150")}
+                                       suggerimento=T("es. 150"))}
         self.inizio = CampoData(T("Inizio"), p.dataInizio if progetto else oggi(), cancellabile=True)
         self.fine = CampoData(T("Consegna prevista"), p.dataFine, cancellabile=True)
         self.segnalatore_id = p.segnalatoreId
@@ -1151,7 +1151,7 @@ class PaginaModificaSegnalatore(Pagina):
         super().__init__(ctx, T("Nuovo segnalatore") if segnalatore is None else T("Modifica segnalatore"), indietro=True)
         s = segnalatore or Segnalatore()
         self.f = {"nome": Campo(T("Nome e cognome *"), s.nome),
-                  "telefono": Campo(T("Telefono (per i messaggi)"), s.telefono, suggerimento="es. 333 1234567"),
+                  "telefono": Campo(T("Telefono (per i messaggi)"), s.telefono, suggerimento=T("es. 333 1234567")),
                   "note": Campo(T("Note"), s.note, righe=3)}
         self.f["nome"].cambiato.connect(lambda _: self.f["nome"].errore(""))
         self.azioni.addWidget(pulsante(T("Salva segnalatore"), self._salva, "spunta", "accento", "#ffffff",
