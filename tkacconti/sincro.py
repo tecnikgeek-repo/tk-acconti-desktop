@@ -31,6 +31,7 @@ from datetime import datetime, timedelta, timezone
 
 from tkacconti import VERSION
 from tkacconti.formati import adesso
+from tkacconti.lingua import T
 
 PERMESSO = "https://www.googleapis.com/auth/drive.appdata"
 # in più, per la cartella scelta nel Drive: il permesso leggero vede solo i file e le cartelle create da tk-acconti
@@ -118,7 +119,7 @@ class AccessoGoogle:
         Lancia Frase se l'utente rifiuta o il tempo scade."""
         cid, segreto = _credenziali_client()
         if not cid:
-            raise Frase("Questa versione di tk-acconti non può collegarsi a Google Drive.")
+            raise Frase(T("Questa versione di tk-acconti non può collegarsi a Google Drive."))
         verificatore = base64.urlsafe_b64encode(secrets.token_bytes(48)).rstrip(b"=").decode()
         sfida = base64.urlsafe_b64encode(hashlib.sha256(verificatore.encode()).digest()).rstrip(b"=").decode()
         stato = secrets.token_urlsafe(24)
@@ -133,8 +134,8 @@ class AccessoGoogle:
                     return
                 risposta.update({k: v[0] for k, v in q.items()})
                 ok = "code" in q and q.get("state", [""])[0] == stato
-                testo = ("Google Drive collegato a tk-acconti. Puoi chiudere questa scheda e tornare al programma."
-                         if ok else "Collegamento annullato. Puoi chiudere questa scheda e tornare a tk-acconti.")
+                testo = (T("Google Drive collegato a tk-acconti. Puoi chiudere questa scheda e tornare al programma.")
+                         if ok else T("Collegamento annullato. Puoi chiudere questa scheda e tornare a tk-acconti."))
                 pagina = (f"<!doctype html><meta charset='utf-8'><title>tk-acconti</title>"
                           f"<body style='font-family:Segoe UI,Arial,sans-serif;background:#0f172a;color:#fff;"
                           f"display:flex;align-items:center;justify-content:center;height:100vh;margin:0'>"
@@ -160,25 +161,25 @@ class AccessoGoogle:
             "state": stato, "access_type": "offline", "prompt": "consent select_account"})
         try:
             if not apri_browser(url):
-                raise Frase("Non riesco ad aprire il browser per collegare Google Drive.")
+                raise Frase(T("Non riesco ad aprire il browser per collegare Google Drive."))
             fine = time.time() + attesa
             while not risposta and time.time() < fine and not annullato():
                 server.handle_request()
         finally:
             server.server_close()
         if not risposta:
-            raise Frase("Collegamento non completato: riprova.")
+            raise Frase(T("Collegamento non completato: riprova."))
         if risposta.get("state") != stato or "code" not in risposta:
-            raise Frase("Collegamento annullato.")
+            raise Frase(T("Collegamento annullato."))
         stato_http, _, corpo = _http("POST", "https://oauth2.googleapis.com/token", urllib.parse.urlencode({
             "code": risposta["code"], "client_id": cid, "client_secret": segreto, "redirect_uri": ritorno,
             "grant_type": "authorization_code", "code_verifier": verificatore}).encode(),
             {"Content-Type": "application/x-www-form-urlencoded"})
         j = json.loads(corpo or b"{}")
         if stato_http != 200 or not j.get("refresh_token"):
-            raise Frase("Google non ha dato l'accesso: riprova.")
+            raise Frase(T("Google non ha dato l'accesso: riprova."))
         if PERMESSO not in j.get("scope", ""):
-            raise Frase("Per sincronizzare serve il permesso su Google Drive: riprova e lascia la casella spuntata.")
+            raise Frase(T("Per sincronizzare serve il permesso su Google Drive: riprova e lascia la casella spuntata."))
         self.vault.set_secret(self.VOCE, j["refresh_token"])
         with self._lock:
             self._chiave, self._scade = j["access_token"], time.time() + int(j.get("expires_in", 3600)) - 60
@@ -216,14 +217,14 @@ class AccessoGoogle:
             except Exception:
                 tok = None
             if not tok:
-                raise Frase("Ricollega Google Drive dalle Impostazioni.")
+                raise Frase(T("Ricollega Google Drive dalle Impostazioni."))
             cid, segreto = _credenziali_client()
             stato, _, corpo = _http("POST", "https://oauth2.googleapis.com/token", urllib.parse.urlencode({
                 "refresh_token": tok, "client_id": cid, "client_secret": segreto,
                 "grant_type": "refresh_token"}).encode(), {"Content-Type": "application/x-www-form-urlencoded"})
             j = json.loads(corpo or b"{}")
             if stato in (400, 401) and j.get("error") in ("invalid_grant", "unauthorized_client", "invalid_client"):
-                raise Frase("Ricollega Google Drive dalle Impostazioni.")
+                raise Frase(T("Ricollega Google Drive dalle Impostazioni."))
             if stato != 200:
                 raise ErroreRete(f"token {stato}")
             self._chiave, self._scade = j["access_token"], time.time() + int(j.get("expires_in", 3600)) - 60
@@ -272,7 +273,7 @@ class Drive:
             if self._chiave is None:
                 self._chiave = self.accesso.chiave()
                 if (self.cartella or self.per_cartelle) and not ha_permesso_cartella(self.accesso):
-                    raise Frase("Ricollega Google Drive dalle Impostazioni: serve il permesso per la cartella scelta.")
+                    raise Frase(T("Ricollega Google Drive dalle Impostazioni: serve il permesso per la cartella scelta."))
                 self._chiave = self.accesso.chiave()
             stato, testa, corpo = _http(metodo, url, dati, {"Authorization": f"Bearer {self._chiave}",
                                                              **(intestazioni or {})}, tempo)
@@ -282,7 +283,7 @@ class Drive:
                 self._chiave = self.accesso.chiave(scaduta=self._chiave)
                 continue
             if b"storageQuotaExceeded" in (corpo or b""):
-                raise Frase("Lo spazio su Google Drive è finito.")
+                raise Frase(T("Lo spazio su Google Drive è finito."))
             raise ErroreRete(f"Drive {stato}")
 
     def account(self):
@@ -652,7 +653,7 @@ class SincroAcconti:
             # una versione futura dell'app: non la capisco, quindi non tocco niente
             if not isinstance(m, dict) or m.get("app") != _APP or m.get("formato") != _FORMATO \
                     or isinstance(m.get("formato"), bool):
-                raise Frase("Aggiorna tk-acconti: un altro dispositivo ha una versione più nuova.")
+                raise Frase(T("Aggiorna tk-acconti: un altro dispositivo ha una versione più nuova."))
             remoti.append(dict(m.get("dati") or {}))
         ancora = False
         if remoti:

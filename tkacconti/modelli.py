@@ -2,11 +2,12 @@
 from dataclasses import dataclass, field, fields, replace
 
 from tkacconti.formati import adesso
+from tkacconti.lingua import T
 
 IN_CORSO, DA_SALDARE, CONCLUSO = "inCorso", "daSaldare", "concluso"
 DA_MATURARE, LAVORO_FINITO, PAGATA = "daMaturare", "lavoroFinito", "pagata"
-ETICHETTE_PROVVIGIONE = {DA_MATURARE: "Da maturare", LAVORO_FINITO: "Lavoro finito", PAGATA: "Pagata"}
-ETICHETTE_CATEGORIA = {IN_CORSO: "In corso", DA_SALDARE: "Da saldare", CONCLUSO: "Concluso"}
+ETICHETTE_PROVVIGIONE = {DA_MATURARE: T("Da maturare"), LAVORO_FINITO: T("Lavoro finito"), PAGATA: T("Pagata")}
+ETICHETTE_CATEGORIA = {IN_CORSO: T("In corso"), DA_SALDARE: T("Da saldare"), CONCLUSO: T("Concluso")}
 
 
 def _b(v):
