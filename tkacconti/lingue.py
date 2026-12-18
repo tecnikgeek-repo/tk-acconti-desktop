@@ -13,21 +13,21 @@ TESTI = {
         '<b>Google Drive</b> est facultatif\xa0: si vous le connectez dans les Paramètres, les données vont uniquement dans <b>votre Drive</b> et restent identiques sur les téléphones et les ordinateurs\xa0; tk-acconti ne voit pas vos autres fichiers.',
         '<b>Google Drive</b> es opcional: si lo conectas en Ajustes, los datos van solo a <b>tu Drive</b> y se mantienen iguales en los teléfonos y los ordenadores; tk-acconti no ve tus otros archivos.',
         '<b>Google Диск</b> необязателен: если подключить его в настройках, данные попадают только на <b>ваш Диск</b> и остаются одинаковыми на телефонах и компьютерах; другие ваши файлы tk-acconti не видит.',
-        '<b>Google 云端硬盘</b>为可选项：在“设置”中连接后，数据只存入<b>你自己的云端硬盘</b>，并在手机和电脑之间保持一致；tk-acconti 看不到你的其他文件。',
+        '<b>Google 云端硬盘</b>为可选项：在“设置”中连接后，数据只存入<b>您自己的云端硬盘</b>，并在手机和电脑之间保持一致；tk-acconti 看不到您的其他文件。',
     ),
     '<b>In rete:</b> pietrodefilippis.it per aggiornamenti e statistiche (solo col sì qui sotto).': (
         '<b>Online:</b> pietrodefilippis.it for updates and statistics (only if you agree below).',
         '<b>En ligne\xa0:</b> pietrodefilippis.it pour les mises à jour et les statistiques (seulement avec votre accord ci-dessous).',
         '<b>En la red:</b> pietrodefilippis.it para actualizaciones y estadísticas (solo si aceptas aquí abajo).',
         '<b>В сети:</b> pietrodefilippis.it — обновления и статистика (только с вашего согласия ниже).',
-        '<b>联网：</b>pietrodefilippis.it，用于更新和统计（仅在你于下方同意后）。',
+        '<b>联网：</b>pietrodefilippis.it，用于更新和统计（仅在您于下方同意后）。',
     ),
     '<b>In rete:</b> pietrodefilippis.it per le statistiche, solo col sì qui sotto.': (
         '<b>Online:</b> pietrodefilippis.it for statistics, only if you agree below.',
         '<b>En ligne\xa0:</b> pietrodefilippis.it pour les statistiques, seulement avec votre accord ci-dessous.',
         '<b>En la red:</b> pietrodefilippis.it para las estadísticas, solo si aceptas aquí abajo.',
         '<b>В сети:</b> pietrodefilippis.it — статистика, только с вашего согласия ниже.',
-        '<b>联网：</b>pietrodefilippis.it，用于统计，仅在你于下方同意后。',
+        '<b>联网：</b>pietrodefilippis.it，用于统计，仅在您于下方同意后。',
     ),
     'È disponibile {0} {1}': (
         '{0} {1} is available',
@@ -139,7 +139,7 @@ TESTI = {
         "Les clients, projets, acomptes et apporteurs sont enregistrés dans un dossier de votre Google Drive que vous créez ou choisissez juste après, et restent identiques sur tous les téléphones et ordinateurs connectés au même compte. tk-acconti ne voit pas vos autres fichiers.\n\nLe navigateur va s'ouvrir\xa0: choisissez le compte et laissez cochée l'autorisation Google Drive.",
         'Los clientes, proyectos, pagos y comisionistas se guardan en una carpeta de tu Google Drive que creas o eliges justo después, y se mantienen iguales en todos los teléfonos y ordenadores conectados a la misma cuenta. tk-acconti no ve tus otros archivos.\n\nSe abrirá el navegador: elige la cuenta y deja marcado el permiso de Google Drive.',
         'Клиенты, проекты, платежи и агенты сохраняются в папке вашего Google Диска, которую вы создадите или выберете сразу после этого, и остаются одинаковыми на всех телефонах и компьютерах с тем же аккаунтом. Другие ваши файлы tk-acconti не видит.\n\nОткроется браузер: выберите аккаунт и не снимайте флажок с разрешения на Google Диск.',
-        '客户、项目、收款和介绍人会保存到你的 Google 云端硬盘中的一个文件夹（随后新建或选择），并在连接同一账号的所有手机和电脑上保持一致。tk-acconti 看不到你的其他文件。\n\n接下来会打开浏览器：请选择账号，并保持 Google 云端硬盘权限为勾选状态。',
+        '客户、项目、收款和介绍人会保存到您的 Google 云端硬盘中的一个文件夹（随后新建或选择），并在连接同一账号的所有手机和电脑上保持一致。tk-acconti 看不到您的其他文件。\n\n接下来会打开浏览器：请选择账号，并保持 Google 云端硬盘权限为勾选状态。',
     ),
     'Collegare Google Drive?': (
         'Connect Google Drive?',
@@ -279,7 +279,7 @@ TESTI = {
         'Elles restent sur cet ordinateur et, si vous connectez Google Drive, dans le dossier de votre Drive que vous choisissez (tk-acconti ne voit pas vos autres fichiers).',
         'Se quedan en este ordenador y, si conectas Google Drive, en la carpeta de tu Drive que elijas (tk-acconti no ve tus otros archivos).',
         'Остаются на этом компьютере и, если подключён Google Диск, в выбранной вами папке на Диске (другие ваши файлы tk-acconti не видит).',
-        '数据保存在这台电脑上；如果连接 Google 云端硬盘，也会保存在你选择的文件夹中（tk-acconti 看不到你的其他文件）。',
+        '数据保存在这台电脑上；如果连接 Google 云端硬盘，也会保存在您选择的文件夹中（tk-acconti 看不到您的其他文件）。',
     ),
     "Non sono riuscito a creare l'icona sul Desktop.": (
         'The desktop icon could not be created.',
@@ -314,14 +314,14 @@ TESTI = {
         'Vous avez déjà la dernière version de {0} ({1}).',
         'Ya tienes la última versión de {0} ({1}).',
         'У вас уже последняя версия {0} ({1}).',
-        '你已在使用 {0} 的最新版本（{1}）。',
+        '您已在使用 {0} 的最新版本（{1}）。',
     ),
     "Stai usando la versione di sviluppo: l'aggiornamento automatico funziona solo con la versione installata.": (
         'You are using the development version: automatic updates only work with the installed version.',
         "Vous utilisez la version de développement\xa0: la mise à jour automatique ne fonctionne qu'avec la version installée.",
         'Estás usando la versión de desarrollo: la actualización automática solo funciona con la versión instalada.',
         'Вы используете версию для разработки: автообновление работает только в установленной версии.',
-        '你正在使用开发版本：自动更新仅适用于已安装的版本。',
+        '您正在使用开发版本：自动更新仅适用于已安装的版本。',
     ),
     'Aggiornamento in corso': (
         'Updating',
@@ -447,7 +447,7 @@ TESTI = {
         'Vous pouvez choisir le dossier dans les Paramètres.',
         'Puedes elegir la carpeta en Ajustes.',
         'Папку можно выбрать в настройках.',
-        '你可以在“设置”中选择文件夹。',
+        '您可以在“设置”中选择文件夹。',
     ),
     'Prima sincronizzazione…': (
         'First sync…',
@@ -489,7 +489,7 @@ TESTI = {
         "Pour utiliser un dossier de votre Google Drive, une autorisation supplémentaire est nécessaire\xa0: {0} ne voit que les dossiers créés par tk-acconti, jamais vos autres fichiers.\n\nLe navigateur va s'ouvrir\xa0: choisissez le même compte et laissez cochées les autorisations Google Drive.",
         'Para usar una carpeta de tu Google Drive hace falta un permiso más: {0} solo ve las carpetas creadas por tk-acconti, nunca tus otros archivos.\n\nSe abrirá el navegador: elige la misma cuenta y deja marcados los permisos de Google Drive.',
         'Чтобы использовать папку на вашем Google Диске, нужно ещё одно разрешение: {0} видит только папки, созданные tk-acconti, и никогда — другие ваши файлы.\n\nОткроется браузер: выберите тот же аккаунт и не снимайте флажки с разрешений на Google Диск.',
-        '要使用 Google 云端硬盘中的文件夹，还需要一项权限：{0} 只能看到由 tk-acconti 创建的文件夹，绝不会看到你的其他文件。\n\n接下来会打开浏览器：请选择同一账号，并保持 Google 云端硬盘权限为勾选状态。',
+        '要使用 Google 云端硬盘中的文件夹，还需要一项权限：{0} 只能看到由 tk-acconti 创建的文件夹，绝不会看到您的其他文件。\n\n接下来会打开浏览器：请选择同一账号，并保持 Google 云端硬盘权限为勾选状态。',
     ),
     'Continua': (
         'Continue',
@@ -629,14 +629,14 @@ TESTI = {
         'Google Drive est connecté à tk-acconti. Vous pouvez fermer cet onglet et revenir au programme.',
         'Google Drive está conectado a tk-acconti. Puedes cerrar esta pestaña y volver al programa.',
         'Google Диск подключён к tk-acconti. Можно закрыть эту вкладку и вернуться в программу.',
-        'Google 云端硬盘已连接到 tk-acconti。你可以关闭此标签页并返回程序。',
+        'Google 云端硬盘已连接到 tk-acconti。您可以关闭此标签页并返回程序。',
     ),
     'Collegamento annullato. Puoi chiudere questa scheda e tornare a tk-acconti.': (
         'Connection cancelled. You can close this tab and go back to tk-acconti.',
         'Connexion annulée. Vous pouvez fermer cet onglet et revenir à tk-acconti.',
         'Conexión cancelada. Puedes cerrar esta pestaña y volver a tk-acconti.',
         'Подключение отменено. Можно закрыть эту вкладку и вернуться в tk-acconti.',
-        '连接已取消。你可以关闭此标签页并返回 tk-acconti。',
+        '连接已取消。您可以关闭此标签页并返回 tk-acconti。',
     ),
     'Non riesco ad aprire il browser per collegare Google Drive.': (
         'The browser could not be opened to connect Google Drive.',
@@ -916,7 +916,7 @@ TESTI = {
         'Ceux qui vous présentent des clients',
         'Quienes te presentan clientes',
         'Те, кто приводит к вам клиентов',
-        '为你介绍客户的人',
+        '为您介绍客户的人',
     ),
     '{0} · provvigioni da pagare {1}': (
         '{0} · commissions to pay {1}',
@@ -1742,7 +1742,7 @@ TESTI = {
         "Une personne qui vous présente un client\xa0: choisissez-la dans «\xa0Apporté par\xa0» du projet et suivez sa commission jusqu'au paiement, avec des messages de chat déjà rédigés.",
         'Quien te presenta un cliente: lo eliges en «Recomendado por» en el proyecto y sigues su comisión hasta el pago, con los mensajes de chat ya escritos.',
         'Тот, кто привёл клиента: выберите его в поле «Кто привёл» проекта и следите за комиссией до выплаты — с готовыми сообщениями для чата.',
-        '为你介绍客户的人：在项目的“介绍人”中选择，即可跟踪佣金直至支付，并附有写好的聊天消息。',
+        '为您介绍客户的人：在项目的“介绍人”中选择，即可跟踪佣金直至支付，并附有写好的聊天消息。',
     ),
     'Scrivi nome e cognome': (
         'Enter the full name',
@@ -1770,7 +1770,7 @@ TESTI = {
         'Vos données',
         'Tus datos',
         'Ваши данные',
-        '你的数据',
+        '您的数据',
     ),
     'Progetti': (
         'Projects',
@@ -1791,7 +1791,7 @@ TESTI = {
         "Facultatif. Les mêmes données sur tous vos téléphones et ordinateurs, et à l'abri si vous changez d'ordinateur\xa0: elles se synchronisent toutes seules et, pour chaque client, projet ou acompte, la modification la plus récente l'emporte. Sans Google Drive, tk-acconti fonctionne quand même et les données restent sur l'ordinateur.",
         'Opcional. Los mismos datos en todos tus teléfonos y ordenadores, y a salvo si cambias de ordenador: se sincronizan solos y, para cada cliente, proyecto o pago, vale el cambio más reciente. Sin Google Drive, tk-acconti funciona igual y los datos se quedan en el ordenador.',
         'Необязательно. Одинаковые данные на всех телефонах и компьютерах, и они не потеряются при смене компьютера: синхронизация идёт сама, а для каждого клиента, проекта или платежа действует последнее изменение. Без Google Диска tk-acconti тоже работает, и данные остаются на компьютере.',
-        '可选。你的数据在所有手机和电脑上保持一致，更换电脑也不会丢失：数据会自动同步，每个客户、项目或收款均以最近一次修改为准。不使用 Google 云端硬盘，tk-acconti 同样可以正常工作，数据保存在电脑上。',
+        '可选。您的数据在所有手机和电脑上保持一致，更换电脑也不会丢失：数据会自动同步，每个客户、项目或收款均以最近一次修改为准。不使用 Google 云端硬盘，tk-acconti 同样可以正常工作，数据保存在电脑上。',
     ),
     'Collega Google Drive': (
         'Connect Google Drive',
@@ -1879,7 +1879,7 @@ TESTI = {
     ),
     'Scollega e cancella i dati su Google Drive': (
         'Disconnect and delete the data on Google Drive',
-        'Déconnecter et supprimer les données sur Google Drive',
+        'Déconnecter et supprimer les données du Drive',
         'Desconectar y borrar los datos de Google Drive',
         'Отключить и удалить данные с Google Диска',
         '断开连接并删除 Google 云端硬盘上的数据',
@@ -2174,7 +2174,7 @@ TESTI = {
     'Ehi {0}! 👋\n\nTi scrivo per dirti grazie: {1} mi ha affidato il lavoro {2} e il merito è tuo 🙌\n\n{3}Se hai altri contatti, pensa pure a me 😉\n\nGrazie ancora!': (
         "Hey {0}! 👋\n\nJust writing to say thanks: {1} gave me the {2} job and it's all down to you 🙌\n\n{3}If you have other contacts, keep me in mind 😉\n\nThanks again!",
         "Hello {0}\xa0! 👋\n\nJe t'écris pour te dire merci\xa0: {1} m'a confié le projet {2} et c'est grâce à toi 🙌\n\n{3}Si tu as d'autres contacts, pense à moi 😉\n\nMerci encore\xa0!",
-        '¡Hey, {0}! 👋\n\nTe escribo para darte las gracias: {1} me ha encargado el trabajo {2} y el mérito es tuyo 🙌\n\n{3}Si tienes otros contactos, piensa en mí 😉\n\n¡Gracias de nuevo!',
+        '¡Ey, {0}! 👋\n\nTe escribo para darte las gracias: {1} me ha encargado el trabajo {2} y el mérito es tuyo 🙌\n\n{3}Si tienes otros contactos, piensa en mí 😉\n\n¡Gracias de nuevo!',
         'Привет, {0}! 👋\n\nПишу, чтобы сказать спасибо: есть заказ {2}, клиент: {1}, и это ваша заслуга 🙌\n\n{3}Если есть другие контакты, имейте меня в виду 😉\n\nЕщё раз спасибо!',
         '嗨，{0}！👋\n\n特地来谢谢你：{1} 把项目 {2} 交给了我，这都是你的功劳 🙌\n\n{3}如果还有其他人脉，也请想到我 😉\n\n再次感谢！',
     ),
@@ -2209,7 +2209,7 @@ TESTI = {
     'Ehi {0}! 👋\n\nBuone notizie: il lavoro {2} è concluso 🎉\n\nIl tuo compenso{3} 💶 ti aspetta!\nFammi sapere quando ci possiamo sentire.\n\nSe ti capita qualcun altro a cui serve una mano, io ci sono 🤝\n\nA presto!': (
         "Hey {0}! 👋\n\nGood news: the {2} job is finished 🎉\n\nYour fee{3} 💶 is waiting for you!\nLet me know when we can talk.\n\nIf anyone else needs a hand, I'm here 🤝\n\nTalk soon!",
         "Hello {0}\xa0! 👋\n\nBonne nouvelle\xa0: le projet {2} est terminé 🎉\n\nTa commission{3} 💶 t'attend\xa0!\nDis-moi quand on peut se parler.\n\nSi quelqu'un d'autre a besoin d'un coup de main, je suis là 🤝\n\nÀ bientôt\xa0!",
-        '¡Hey, {0}! 👋\n\nBuenas noticias: el trabajo {2} está terminado 🎉\n\n¡Tu comisión{3} 💶 te espera!\nDime cuándo podemos hablar.\n\nSi alguien más necesita una mano, aquí estoy 🤝\n\n¡Hasta pronto!',
+        '¡Ey, {0}! 👋\n\nBuenas noticias: el trabajo {2} está terminado 🎉\n\n¡Tu comisión{3} 💶 te espera!\nDime cuándo podemos hablar.\n\nSi alguien más necesita una mano, aquí estoy 🤝\n\n¡Hasta pronto!',
         'Привет, {0}! 👋\n\nХорошие новости: работа {2} завершена 🎉\n\nВаше вознаграждение{3} 💶 ждёт вас!\nДайте знать, когда можно созвониться.\n\nЕсли кому-то ещё понадобится помощь, я на связи 🤝\n\nДо связи!',
         '嗨，{0}！👋\n\n好消息：项目 {2} 已经完成 🎉\n\n你的佣金{3} 💶 在等你！\n告诉我什么时候方便联系。\n\n如果还有人需要帮忙，随时找我 🤝\n\n回头聊！',
     ),
@@ -2244,7 +2244,7 @@ TESTI = {
     'Ehi {0}! 👋\n\nTi confermo il pagamento del tuo compenso{3} per il lavoro {2} ✅\n\nÈ stato un piacere lavorare grazie a te: se ti capita qualcun altro, io ci sono 🤝\n\nUn saluto!': (
         "Hey {0}! 👋\n\nI confirm the payment of your fee{3} for the {2} job ✅\n\nIt was a pleasure to work on this thanks to you: if anyone else comes along, I'm here 🤝\n\nAll the best!",
         "Hello {0}\xa0! 👋\n\nJe te confirme le paiement de ta commission{3} pour le projet {2} ✅\n\nC'était un plaisir de travailler grâce à toi\xa0: si tu croises quelqu'un d'autre, je suis là 🤝\n\nBonne journée\xa0!",
-        '¡Hey, {0}! 👋\n\nTe confirmo el pago de tu comisión{3} por el trabajo {2} ✅\n\nHa sido un placer trabajar gracias a ti: si te sale alguien más, aquí estoy 🤝\n\n¡Un saludo!',
+        '¡Ey, {0}! 👋\n\nTe confirmo el pago de tu comisión{3} por el trabajo {2} ✅\n\nHa sido un placer trabajar gracias a ti: si te sale alguien más, aquí estoy 🤝\n\n¡Un saludo!',
         'Привет, {0}! 👋\n\nПодтверждаю выплату: ваше вознаграждение{3} за работу {2} ✅\n\nБыло приятно поработать благодаря вам: если появится кто-то ещё, я на связи 🤝\n\nВсего доброго!',
         '嗨，{0}！👋\n\n确认已支付项目 {2} 的佣金{3} ✅\n\n多亏了你，这次合作很愉快：如果还有其他人需要，随时找我 🤝\n\n祝好！',
     ),
@@ -2383,7 +2383,7 @@ TESTI = {
     ),
     'Aiutami a contare le installazioni: una volta al giorno il programma invia il suo nome, la versione e il sistema operativo, con un codice casuale. Niente file, nomi, email o contenuti. Puoi cambiare idea quando vuoi, nelle Impostazioni o in Informazioni.': (
         'Help me count installations: once a day the program sends its name, version and operating system, with a random code. No files, names, emails or contents. You can change your mind at any time, in Settings or About.',
-        "Aidez-moi à compter les installations\xa0: une fois par jour, le programme envoie son nom, sa version et le système d'exploitation, avec un code aléatoire. Aucun fichier, nom, e-mail ou contenu. Vous pouvez changer d'avis à tout moment, dans les Réglages ou À propos.",
+        "Aidez-moi à compter les installations\xa0: une fois par jour, le programme envoie son nom, sa version et le système d'exploitation, avec un code aléatoire. Aucun fichier, nom, e-mail ou contenu. Vous pouvez changer d'avis à tout moment, dans les Paramètres ou À propos.",
         'Ayúdame a contar las instalaciones: una vez al día el programa envía su nombre, la versión y el sistema operativo, con un código aleatorio. Ni archivos, ni nombres, ni correos, ni contenidos. Puedes cambiar de idea cuando quieras, en Ajustes o en Información.',
         'Помогите посчитать установки: раз в день программа отправляет своё название, версию и операционную систему со случайным кодом. Никаких файлов, имён, адресов почты или содержимого. Изменить решение можно в любой момент в настройках или в разделе «О программе».',
         '帮我统计安装数量：程序每天发送一次其名称、版本和操作系统，并附带一个随机代码。不包含文件、姓名、电子邮件或任何内容。您可随时在“设置”或“关于”中更改。',

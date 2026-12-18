@@ -575,7 +575,14 @@ class TkDialog(QDialog):
             if stile == "accento":
                 b.setDefault(True)
             riga.addWidget(b)
+            b.ensurePolished()
         self.corpo.addLayout(riga)
+        self.allarga(riga.sizeHint().width())
+
+    def allarga(self, serve):
+        """La scheda cresce quanto basta se pulsanti e scelte non ci stanno (le lingue hanno parole più lunghe)."""
+        m = self.corpo.contentsMargins()
+        self.carta.setFixedWidth(max(self.carta.maximumWidth(), min(serve + m.left() + m.right() + 4, 720)))
 
     def mousePressEvent(self, e):
         if e.button() == Qt.MouseButton.LeftButton:
@@ -665,6 +672,8 @@ def scegli(parent, titolo, voci, attuale=None):
         b.setCursor(Qt.CursorShape.PointingHandCursor)
         b.clicked.connect(lambda _=False, v=valore: (esito.__setitem__("v", v), d.accept()))
         d.corpo.addWidget(b)
+        b.ensurePolished()
+        d.allarga(b.sizeHint().width())
     d.pulsanti([(T("Annulla"), "ghost", d.reject)])
     d.exec()
     return esito["v"]

@@ -122,8 +122,19 @@ def riga_cifre(*cifre):
     return h
 
 
+class TestoACapo(QLabel):
+    """Testo su più righe che chiede sempre l'altezza che gli serve: nelle colonne strette Qt la sbaglia e taglia
+    l'ultima riga delle lingue più lunghe."""
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        h = self.heightForWidth(self.width())
+        if h > 0 and h != self.minimumHeight():
+            self.setMinimumHeight(h)
+
+
 def testo(t, colore=GRIGIO_500, dim=12.5, peso=600, a_capo=False):
-    l = QLabel(t)
+    l = (TestoACapo if a_capo else QLabel)(t)
     l.setTextFormat(Qt.TextFormat.PlainText)
     l.setWordWrap(a_capo)
     l.setStyleSheet(f"color:{colore}; font-size:{dim}px; font-weight:{peso};")
@@ -325,7 +336,8 @@ class PaginaHome(Pagina):
         testa.addStretch(1)
         self.ricerca = casella_ricerca(T("Cerca cliente…"), self._cambia_ricerca)
         self.ricerca.setText(self.cerca)
-        self.ricerca.setMinimumWidth(150)
+        self.ricerca.ensurePolished()
+        self.ricerca.setMinimumWidth(max(150, self.ricerca.fontMetrics().horizontalAdvance(T("Cerca cliente…")) + 80))
         self.ricerca.setMaximumWidth(300)
         testa.addWidget(self.ricerca)
         self.corpo.addLayout(testa)
