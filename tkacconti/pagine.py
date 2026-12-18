@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (QCheckBox, QFileDialog, QHBoxLayout, QLabel, QLin
 from tkacconti import ACCENTO, ACCENTO_CHIARO, ACCENTO_SCURO, ACCENTO_TESTO
 from tkacconti.comuni import (ROSSO_CHIARO, VERDE, VERDE_CHIARO, Campo, Pagina, apri_url, avatar, card,
                               casella_ricerca, colonne, info_riga, pilla, titolo_card, titolo_sezione)
-from tkacconti.formati import data_breve, data_ora, euro, leggi_importo, oggi, per_campo
+from tkacconti.formati import INIZIALI_MESI, data_breve, data_ora, euro, leggi_importo, oggi, per_campo
 from tkacconti.grafica import (GRIGIO_200, GRIGIO_300, GRIGIO_400, GRIGIO_500, NAVY, ROSSO, Barre, CalendarioTk, Cliccabile,
                                StatoVuoto, TkDialog, avviso, conferma, ic, mini, pulsante, riepilogo, scegli)
 from tkacconti.modelli import (CONCLUSO, DA_MATURARE, DA_SALDARE, IN_CORSO, LAVORO_FINITO, PAGATA, Acconto, Cliente,
@@ -301,7 +301,7 @@ class PaginaHome(Pagina):
              ("Incassato", euro(incassato), "", lambda: self._filtra("tutti")),
              ("Clienti", len(clienti), "", lambda: self._filtra("tutti")),
              ("Da saldare", n_da_saldare, "", lambda: self._filtra(DA_SALDARE))],
-            Barre("Incassi, ultimi 12 mesi", [("GFMAMGLASOND"[m], v) for (_, m), v in incassi.items()])))
+            Barre("Incassi, ultimi 12 mesi", [(INIZIALI_MESI[m], v) for (_, m), v in incassi.items()])))
         self.corpo.addWidget(self._card_segnalatori())
 
         # clienti: filtri e ricerca
@@ -1205,6 +1205,7 @@ class PaginaImpostazioni(Pagina):
     def riempi(self):
         w, (sx, dx) = colonne(1, 1)
         sx.addWidget(self._card_drive())
+        sx.addWidget(self._card_lingua())
         dx.addWidget(self._card_backup())
         a = self.ctx.archivio
         k, v = card()
@@ -1260,6 +1261,33 @@ class PaginaImpostazioni(Pagina):
             for x in k.findChildren(QPushButton):
                 x.setEnabled(False)
         return k
+
+    def _card_lingua(self):
+        from tkacconti import lingua
+        k, v = card()
+        v.addLayout(titolo_card("Lingua", "sito"))
+        attuale = lingua.scelta(self.ctx.impostazioni)
+        nomi = dict((("auto", "Automatica (come il sistema)"),) + lingua.LINGUE)
+        v.addWidget(testo("Lingua dei menu, dei messaggi e dei riepiloghi in chat. Cambia alla prossima apertura.",
+                          a_capo=True))
+        b = pulsante(T(nomi[attuale]) if attuale == "auto" else nomi[attuale], self._scegli_lingua, "sito", "")
+        v.addWidget(b)
+        return k
+
+    def _scegli_lingua(self):
+        from tkacconti import lingua
+        imp = self.ctx.impostazioni
+        attuale = lingua.scelta(imp)
+        voci = [("auto", "impostazioni", T("Automatica (come il sistema)"))] + [(c, "sito", n) for c, n in lingua.LINGUE]
+        c = scegli(self.ctx.finestra, T("Lingua"), voci, attuale)
+        if c is None or c == attuale:
+            return
+        lingua.scegli(c, imp)
+        self.sporca = True
+        self.aggiorna()
+        # il messaggio nella lingua appena scelta, così lo capisce chi l'ha scelta
+        avviso(self.ctx.finestra, lingua.in_lingua("La lingua cambia alla prossima apertura di tk-acconti.",
+                                                   lingua.effettiva(c)), tipo="ok")
 
     def _card_backup(self):
         k, v = card()

@@ -24,6 +24,8 @@ from tkacconti.pagine import (PaginaCliente, PaginaHome, PaginaImpostazioni, Pag
 from tkacconti.sincro import AccessoGoogle, ErroreRete, Frase, SincroAcconti
 from tkacconti.util import IS_LINUX, IS_WIN, Settings, cartella_licenze, create_desktop_shortcut, data_dir, \
     is_installed, log_dir
+from tkacconti.lingua import LINGUA, T
+from tkacconti.store import da_store
 
 BENVENUTO_RIGHE = (
     "<b>Sul computer</b> restano clienti, progetti, acconti e segnalatori, nella cartella dei dati di tk-acconti.",
@@ -712,8 +714,8 @@ class MainWindow(QMainWindow):
             dati=[("I tuoi dati", data_dir(), "Restano su questo computer e, se colleghi Google Drive, nella cartella "
                                               "che scegli del tuo Drive (tk-acconti non vede gli altri tuoi file).")],
             url_sorgente=URL_SORGENTE, cartella_licenze=cartella_licenze(),
-            su_aggiornamenti=lambda: self.check_updates(True),
-            su_icona_desktop=self._icona_desktop if IS_WIN else None,
+            su_aggiornamenti=None if da_store() else lambda: self.check_updates(True),
+            su_icona_desktop=self._icona_desktop if IS_WIN and not da_store() else None,
             altrove=("C'è anche per Android e iPhone", "https://pietrodefilippis.it/app/"), parent=self).exec()
 
     def _icona_desktop(self):
@@ -731,6 +733,8 @@ class MainWindow(QMainWindow):
             self.update_btn.setText(f"Aggiorna a {versione}")
 
     def check_updates(self, manuale):
+        if da_store():
+            return  # la versione dello Store la aggiorna Windows
         if self.check_thread is not None and self.check_thread.isRunning():
             return
         if not manuale and time.time() - float(self.impostazioni.value("last_check", 0)) < updater.CHECK_INTERVAL:
@@ -867,17 +871,23 @@ def _prepara_app():
     app.setStyle("Fusion")
     from tkacconti.tk_licenza_qt import stile_caselle_globale
     app.setStyleSheet(stile_completo() + stile_caselle_globale())
+    # finestre standard di Qt (file, calendario, pulsanti) nella lingua del programma: l'inglese è già il loro
     import PySide6
     from PySide6.QtCore import QLibraryInfo, QLocale, QTranslator
-    QLocale.setDefault(QLocale(QLocale.Language.Italian, QLocale.Country.Italy))
+    qt = "qtbase_" + {"zh": "zh_CN"}.get(LINGUA, LINGUA)
+    QLocale.setDefault(QLocale(QLocale.Language.Italian, QLocale.Country.Italy) if LINGUA == "it" else QLocale(qt[7:]))
     tr = QTranslator(app)
     for cartella in (os.path.join(os.path.dirname(PySide6.__file__), "translations"),
-                     QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)):
-        if tr.load("qtbase_it", cartella):
+                     QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath),
+                     os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")):  # compilato
+        if LINGUA != "en" and tr.load(qt, cartella):
             app.installTranslator(tr)
             break
     if IS_WIN:
-        app.setFont(QFont("Segoe UI", 10))
+        f = QFont("Segoe UI", 10)
+        if LINGUA == "zh":  # senza, Windows può scegliere un carattere giapponese
+            f.setFamilies(["Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei"])
+        app.setFont(f)
     app.setWindowIcon(QIcon(render_icon(256)))
     return app
 
@@ -907,6 +917,9 @@ def main():
             pass
     win = MainWindow(impostazioni, archivio)
     win.show()
+    from tkacconti import util
+    if util.DATI_RIPRESI:  # versione dello Store, primo avvio
+        QTimer.singleShot(1500, lambda: win.avvisa(T("Ho ripreso i dati della versione scaricata dal sito")))
 
     def primo_avvio():
         if not impostazioni.value("welcome_ok", False):

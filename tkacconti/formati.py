@@ -1,13 +1,28 @@
 """Euro e date come l'app per telefono (formati.dart): «44.750 €» se intero, «1.234,56 €» con i decimali,
-date «5 mag 2026», ISO «yyyy-MM-dd» per il JSON."""
+date «5 mag 2026», ISO «yyyy-MM-dd» per il JSON. Nelle altre lingue numeri e date si scrivono come lì
+(«€44,750», «5 May 2026», «2026年5月5日»); il simbolo resta sempre €, la valuta degli importi."""
 import re
 import secrets
 import time
 from datetime import datetime
 
-MESI_BREVI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
-MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre",
-        "novembre", "dicembre"]
+from tkacconti.lingua import LINGUA
+
+_MESI_BREVI = {
+    "it": ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
+    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "fr": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+    "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"],
+    "ru": ["янв.", "февр.", "мар.", "апр.", "мая", "июн.", "июл.", "авг.", "сент.", "окт.", "нояб.", "дек."],
+}
+MESI_BREVI = _MESI_BREVI.get(LINGUA, _MESI_BREVI["it"])
+# iniziali dei mesi sotto il grafico degli incassi
+INIZIALI_MESI = {"it": "GFMAMGLASOND", "en": "JFMAMJJASOND", "fr": "JFMAMJJASOND", "es": "EFMAMJJASOND",
+                 "ru": "ЯФМАМИИАСОНД"}.get(LINGUA) or [str(m) for m in range(1, 13)]
+# separatore delle migliaia, dei decimali e dove va il simbolo
+_NUMERI = {"it": (".", ",", False), "es": (".", ",", False), "fr": ("\u202f", ",", False), "ru": ("\u00a0", ",", False),
+           "en": (",", ".", True), "zh": (",", ".", True)}
+MIGLIAIA, DECIMALI, SIMBOLO_PRIMA = _NUMERI.get(LINGUA, _NUMERI["it"])
 
 
 def adesso():
@@ -23,20 +38,23 @@ def _migliaia(cifre):
     out = []
     for i, c in enumerate(cifre):
         if i > 0 and (len(cifre) - i) % 3 == 0:
-            out.append(".")
+            out.append(MIGLIAIA)
         out.append(c)
     return "".join(out)
 
 
 def euro(v):
-    """«44.750 €» se intero, «1.234,56 €» se ha decimali (spazio non separabile prima del simbolo)."""
+    """«44.750 €» se intero, «1.234,56 €» se ha decimali (spazio non separabile prima del simbolo);
+    in inglese e in cinese «€44,750» e «€1,234.56»."""
     v = float(v or 0)
     negativo = v < 0
     a = abs(v)
     centesimi = arrotonda(a * 100)
     t = _migliaia(str(centesimi // 100))
     if a % 1 != 0:
-        t = f"{t},{centesimi % 100:02d}"
+        t = f"{t}{DECIMALI}{centesimi % 100:02d}"
+    if SIMBOLO_PRIMA:
+        return f"{'-' if negativo else ''}€{t}"
     return f"{'-' if negativo else ''}{t} €"
 
 
@@ -49,6 +67,8 @@ def data_breve(ms):
     if not ms or ms <= 0:
         return "—"
     d = _dt(ms)
+    if LINGUA == "zh":
+        return f"{d.year}年{d.month}月{d.day}日"
     return f"{d.day} {MESI_BREVI[d.month - 1]} {d.year}"
 
 
@@ -57,7 +77,7 @@ def data_ora(ms):
     if not ms or ms <= 0:
         return "—"
     d = _dt(ms)
-    return f"{data_breve(ms)}, {d.hour:02d}:{d.minute:02d}"
+    return f"{data_breve(ms)}{' ' if LINGUA == 'zh' else ', '}{d.hour:02d}:{d.minute:02d}"
 
 
 def data_iso(ms):
@@ -92,15 +112,25 @@ def oggi():
 
 
 def leggi_importo(s):
-    """Importo scritto a mano: «1.234,56», «1234,56», «1234.56», «1.500 €» → numero (0 se non si capisce)."""
-    t = (s or "").strip().replace("€", "").replace(" ", "").replace(" ", "")
+    """Importo scritto a mano: «1.234,56», «1234,56», «1234.56», «1.500 €» → numero (0 se non si capisce).
+    Con virgola e punto insieme l'ultimo dei due separa i decimali («1,234.56» in inglese); in inglese e in cinese
+    «1,500» sono millecinquecento."""
+    t = (s or "").strip().replace("€", "")
+    for x in (" ", "\u00a0", "\u202f", "'"):
+        t = t.replace(x, "")
     if not t:
         return 0.0
     virgola, punto = "," in t, "." in t
     if virgola and punto:
-        t = t.replace(".", "").replace(",", ".")
+        if t.rfind(",") > t.rfind("."):
+            t = t.replace(".", "").replace(",", ".")
+        else:
+            t = t.replace(",", "")
     elif virgola:
-        t = t.replace(",", ".")
+        if DECIMALI == "." and re.fullmatch(r"-?\d{1,3}(,\d{3})+", t):
+            t = t.replace(",", "")
+        else:
+            t = t.replace(",", ".")
     try:
         v = float(t)
     except ValueError:
@@ -112,7 +142,7 @@ def per_campo(v):
     """Importo nel campo di modifica: intero senza decimali, altrimenti con la virgola."""
     if v % 1 == 0:
         return str(int(v))
-    return f"{v:.2f}".replace(".", ",")
+    return f"{v:.2f}".replace(".", DECIMALI)
 
 
 def nuovo_uid():

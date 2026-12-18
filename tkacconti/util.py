@@ -44,11 +44,79 @@ def _writable_dir(path):
         return False
 
 
+# versione del Microsoft Store: cartella dei dati ripresa dalla versione del sito al primo avvio («» = nessuna)
+DATI_RIPRESI = ""
+
+
+def _dati_del_sito():
+    """Cartelle «Dati» della versione scaricata dal sito (installata o portatile nel posto di riserva)."""
+    candidati = []
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                            r"Software\Microsoft\Windows\CurrentVersion\Uninstall\tk-acconti") as k:
+            candidati.append(os.path.join(winreg.QueryValueEx(k, "InstallLocation")[0], "Dati"))
+    except OSError:
+        pass
+    locale = os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), "AppData", "Local")
+    candidati.append(os.path.join(locale, "Programs", APP_TITLE, "Dati"))
+    candidati.append(os.path.join(os.path.expanduser("~"), "Documents", APP_TITLE))
+    return candidati
+
+
+def _riprendi_dal_sito(dove):
+    """Primo avvio della versione dello Store: copia i dati di quella del sito (che restano dove sono). Il computer
+    prende un nome nuovo per Google Drive, così le due versioni non si pestano i piedi se restano installate tutte e
+    due."""
+    global DATI_RIPRESI
+    import shutil
+    if os.path.exists(os.path.join(dove, "tk_acconti.db")):
+        return
+    for c in _dati_del_sito():
+        if not os.path.isfile(os.path.join(c, "tk_acconti.db")):
+            continue
+        try:
+            shutil.copytree(c, dove, dirs_exist_ok=True, ignore=shutil.ignore_patterns("tmp", "*.log", "*.nuovo"))
+            f = os.path.join(dove, "impostazioni.json")
+            if os.path.isfile(f):
+                with open(f, encoding="utf-8") as fh:
+                    d = json.load(fh)
+                for k in ("dispositivo", "drive_letti", "drive_impronta", "available", "last_check", "skip_version"):
+                    d.pop(k, None)
+                with open(f, "w", encoding="utf-8") as fh:
+                    json.dump(d, fh, ensure_ascii=False, indent=1)
+            DATI_RIPRESI = c
+        except (OSError, ValueError):
+            pass
+        return
+
+
+_STORE = []
+
+
+def _cartella_store():
+    """Versione del Microsoft Store: i dati nella cartella dell'app che Windows le riserva
+    (%LOCALAPPDATA%\\Packages\\<pacchetto>\\LocalState\\Dati): vera, apribile da Esplora file, mai virtualizzata."""
+    if not _STORE:
+        from tkacconti.store import da_store, famiglia
+        path = ""
+        if IS_WIN and da_store() and famiglia():
+            locale = os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), "AppData", "Local")
+            path = os.path.join(locale, "Packages", famiglia(), "LocalState", "Dati")
+            os.makedirs(path, exist_ok=True)
+            _riprendi_dal_sito(path)
+        _STORE.append(path)
+    return _STORE[0]
+
+
 def data_dir():
     """Clienti, progetti, acconti, segnalatori e impostazioni. Windows: «Dati» accanto ad «app». Mac: Application Support.
-    Linux: ~/.local/share/tk-acconti. Gli aggiornamenti non la toccano. TKACCONTI_DATA la sostituisce (test)."""
+    Linux: ~/.local/share/tk-acconti. Gli aggiornamenti non la toccano. TKACCONTI_DATA la sostituisce (test).
+    Microsoft Store: la cartella privata dell'app (vedi _cartella_store)."""
     if os.environ.get("TKACCONTI_DATA"):
         path = os.environ["TKACCONTI_DATA"]
+    elif IS_WIN and _cartella_store():
+        path = _cartella_store()
     elif IS_MAC:
         path = os.path.join(os.path.expanduser("~"), "Library", "Application Support", APP_TITLE)
     elif IS_LINUX:
