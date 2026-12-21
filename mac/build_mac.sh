@@ -26,6 +26,7 @@ python tests/test_sincro.py
 
 echo "== icona"
 python tools_make_icon.py --iconset
+QT_QPA_PLATFORM=offscreen python mac/margine_icona.py assets/tk-acconti.iconset
 iconutil -c icns assets/tk-acconti.iconset -o assets/tk-acconti.icns
 
 echo "== app"
