@@ -23,7 +23,7 @@ def mac_bundle_path():
 
 def is_installed():
     """True se gira dal pacchetto (Windows: cartella «app» con il Python incluso; Mac: bundle .app;
-    Linux: file AppImage)."""
+    Linux: pacchetto .deb, o il vecchio file AppImage)."""
     if IS_MAC:
         return bool(getattr(sys, "frozen", False) and mac_bundle_path())
     if IS_LINUX:
@@ -68,7 +68,7 @@ def log_dir():
 
 def cartella_licenze():
     """Cartella «licenze» del pacchetto: Windows accanto a run.py (cartella «app»), Mac in
-    Contents/Resources/licenze, Linux dentro l'AppImage (_internal/licenze); da sorgente quella del repo."""
+    Contents/Resources/licenze, Linux in /usr/lib/tk-acconti/_internal/licenze; da sorgente quella del repo."""
     candidati = [os.path.join(APP_ROOT, "licenze")]
     if getattr(sys, "_MEIPASS", None):
         candidati.append(os.path.join(sys._MEIPASS, "licenze"))
@@ -105,8 +105,8 @@ def apri_percorso(path):
 
 
 def install_linux_menu():
-    """Linux: voce «tk-acconti» nel menu delle applicazioni con l'icona (si corregge da sola se l'AppImage
-    viene spostato, sparisce se viene cancellato)."""
+    """Linux: voce «tk-acconti» nel menu delle applicazioni con l'icona (punta a /usr/bin/tk-acconti col .deb;
+    col vecchio AppImage si corregge da sola se il file viene spostato)."""
     icon = os.path.join(getattr(sys, "_MEIPASS", APP_ROOT), "assets", "tk-acconti-512.png")
     return tk_linux.installa_menu(LINUX_DESKTOP_ID, APP_TITLE,
                                   "Acconti dei clienti e provvigioni dei segnalatori (TecnikGeek)", "Office;Finance;", icon,

@@ -1,5 +1,5 @@
 # -*- mode: python -*-
-# PyInstaller: crea la cartella «dist/tk-acconti» per Linux, poi build_linux.sh la mette nell'AppImage.
+# PyInstaller: crea la cartella «dist/tk-acconti» per Linux, poi build_linux.sh la mette nel pacchetto .deb.
 # Uso: pyinstaller --noconfirm --clean linux/tk-acconti-linux.spec
 import glob
 import os

@@ -1,5 +1,5 @@
 """Aggiornamenti automatici: manifest, download verificato (firma + SHA-256) e sostituzione della cartella «app»
-(Windows), del bundle (Mac) o del file AppImage (Linux)."""
+(Windows), del bundle (Mac) o del pacchetto .deb (Linux)."""
 import hashlib
 import platform
 import json
@@ -211,7 +211,7 @@ def apply_update(path, relaunch=True, new_version=""):
                          stderr=subprocess.DEVNULL)
         return
     if IS_LINUX:
-        # il nuovo AppImage sostituisce quello vecchio dopo la chiusura (libreria comune tk_linux)
+        # libreria comune tk_linux: col .deb lo installa (password di Ubuntu), col vecchio AppImage sostituisce il file
         tk_linux.applica_aggiornamento(path, download_dir(), os.path.join(log_dir(), "aggiornamento.log"), relaunch)
         return
     script = os.path.join(download_dir(), "applica-aggiornamento.cmd")
