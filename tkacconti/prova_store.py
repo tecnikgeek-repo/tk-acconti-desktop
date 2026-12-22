@@ -25,6 +25,17 @@ def run(fase, cartella):
 
     prova("da_store", store.da_store)
     prova("id_app", store.id_app)
+
+    def icona():
+        from tkacconti import tk_icona_store
+        if not tk_icona_store.id_app():
+            return False
+        p = tk_icona_store.crea("tk-acconti-prova", "prova")
+        ok = os.path.isfile(p)
+        if ok:
+            os.remove(p)
+        return ok
+    prova("icona_desktop", icona)
     prova("cartella_dati", util.data_dir)
     prova("certificati", lambda: len(sincro._contesto_ssl().get_ca_certs()) > 50)
     prova("client_google", lambda: all(sincro._credenziali_client()))

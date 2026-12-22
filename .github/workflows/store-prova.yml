@@ -107,7 +107,7 @@ jobs:
           if (-not (Test-Path $vera)) { $no += 'i dati non sono dove dice il programma' }
           Add-AppxPackage $m[1].FullName
           $b = Prova dopo
-          $tutti = 'da_store','certificati','client_google','google_raggiungibile','finestra','backup_nei_documenti','accesso_google_torna_al_programma'
+          $tutti = 'da_store','icona_desktop','certificati','client_google','google_raggiungibile','finestra','backup_nei_documenti','accesso_google_torna_al_programma'
           foreach ($k in $tutti + 'dati_ripresi','segreto_ripreso','nome_dispositivo_nuovo','scrive_dati') { if ($a.$k -ne $true) { $no += "prima: $k" } }
           foreach ($k in $tutti + 'dati_conservati') { if ($b.$k -ne $true) { $no += "dopo: $k" } }
           foreach ($x in $a,$b) { if ($x.aggiornamenti_interni -ne $false) { $no += "$($x.fase): aggiornamenti interni accesi" } }
