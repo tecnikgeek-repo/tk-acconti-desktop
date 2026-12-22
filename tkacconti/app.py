@@ -863,9 +863,27 @@ def passa_allo_store(win):
     from tkacconti.disinstalla import installata, togli_in_silenzio
     if not tk_passa_store.da_proporre(win.impostazioni):
         return False
+    portatile = not installata()
     tk_passa_store.proponi(win, win.impostazioni, nome="tk-acconti", id_store="9P2506H5748K", app_id="TkAcconti",
-                           colore=ACCENTO, disinstalla=togli_in_silenzio, portatile=not installata(),
-                           prima_di_uscire=None)
+                           colore=ACCENTO, disinstalla=togli_in_silenzio, portatile=portatile,
+                           prima_di_uscire=_porta_dati_portatile if portatile else None)
+    return True
+
+
+def _porta_dati_portatile():
+    """Copia portatile: la versione dello Store cerca i dati della versione del sito anche in Documenti\\tk-acconti,
+    non accanto a una cartella portatile qualsiasi. Prima del passaggio li copio lì (se lì non c'è già niente);
+    l'originale resta dov'è. Se la copia non riesce il passaggio va avanti lo stesso."""
+    import shutil
+    from tkacconti.util import data_dir
+    try:
+        sorgente = data_dir()
+        dest = os.path.join(os.path.expanduser("~"), "Documents", APP_TITLE)
+        if (os.path.normcase(os.path.abspath(sorgente)) != os.path.normcase(os.path.abspath(dest))
+                and os.listdir(sorgente) and not (os.path.isdir(dest) and os.listdir(dest))):
+            shutil.copytree(sorgente, dest, dirs_exist_ok=True)
+    except OSError:
+        pass
     return True
 
 
