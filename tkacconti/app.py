@@ -854,6 +854,21 @@ def cli_update_test(argv):
         return 1
 
 
+def passa_allo_store(win):
+    """Solo la versione per Windows scaricata dal sito (installata o portatile): propone la versione dello Store.
+    Mai nella versione di sviluppo né su Mac e Linux."""
+    if not IS_WIN or not is_installed():
+        return False
+    from tkacconti import tk_passa_store
+    from tkacconti.disinstalla import installata, togli_in_silenzio
+    if not tk_passa_store.da_proporre(win.impostazioni):
+        return False
+    tk_passa_store.proponi(win, win.impostazioni, nome="tk-acconti", id_store="9P2506H5748K", app_id="TkAcconti",
+                           colore=ACCENTO, disinstalla=togli_in_silenzio, portatile=not installata(),
+                           prima_di_uscire=None)
+    return True
+
+
 def _prepara_app():
     app = QApplication(sys.argv)
     app.licenza = pro.crea_licenza(VERSION)
@@ -914,7 +929,10 @@ def main():
             pro.benvenuto(win, BENVENUTO_RIGHE)
             impostazioni.setValue("welcome_ok", True)
         win.all_avvio()
-        win.check_updates(False)
+        # tk-acconti è nel Microsoft Store: la copia scaricata dal sito propone di passarci (poi si toglie da sola);
+        # senza passaggio da proporre, controllo aggiornamenti (al massimo ogni 12 ore)
+        if not passa_allo_store(win):
+            win.check_updates(False)
         pro.invito(win)
     QTimer.singleShot(300, primo_avvio)
     sys.exit(app.exec())

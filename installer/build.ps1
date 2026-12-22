@@ -121,7 +121,7 @@ $updateZip = Join-Path $dist "tk-acconti-$version-windows.zip"
 & "$pyHome\python.exe" -c $zipCode $stage $updateZip
 if ($LASTEXITCODE -ne 0) { throw 'ZIP aggiornamento fallito' }
 # controllo dello ZIP: licenze e librerie comuni (software libero) dentro il pacchetto
-$checkCode = "import sys,zipfile`nn=set(zipfile.ZipFile(sys.argv[1]).namelist())`nneed=['licenze/COPYING-AGPL-3.0.txt','licenze/COMPONENTI.txt','tkacconti/tk_licenza.pyc','tkacconti/sincro.pyc','tkacconti/_oauth.pyc','tkacconti/vault.pyc','tkacconti/tk_licenza_qt.pyc','tkacconti/tk_aggiornamento.pyc','tkacconti/pagine.pyc','tkacconti/whatsapp.pyc','tkacconti/cartella_drive.pyc','run.py']`nmiss=[x for x in need if x not in n]`nprint('mancano: '+', '.join(miss)) if miss else None`nsys.exit(1 if miss else 0)"
+$checkCode = "import sys,zipfile`nn=set(zipfile.ZipFile(sys.argv[1]).namelist())`nneed=['licenze/COPYING-AGPL-3.0.txt','licenze/COMPONENTI.txt','tkacconti/tk_licenza.pyc','tkacconti/sincro.pyc','tkacconti/_oauth.pyc','tkacconti/vault.pyc','tkacconti/tk_licenza_qt.pyc','tkacconti/tk_aggiornamento.pyc','tkacconti/pagine.pyc','tkacconti/whatsapp.pyc','tkacconti/cartella_drive.pyc','tkacconti/tk_passa_store.pyc','tkacconti/disinstalla.pyc','run.py']`nmiss=[x for x in need if x not in n]`nprint('mancano: '+', '.join(miss)) if miss else None`nsys.exit(1 if miss else 0)"
 & "$pyHome\python.exe" -c $checkCode $updateZip
 if ($LASTEXITCODE -ne 0) { throw 'Nello ZIP mancano dei file (licenze o librerie)' }
 
